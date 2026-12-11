@@ -62,7 +62,7 @@ module.exports = [
   "cluster beans; guar@English; gavar@Hindi/Marathi/Gujarati; kothavarangai@Tamil; goru chikkudu@Telugu; gorikayi@Kannada",
   "colocasia; taro@English; arbi@Hindi; seppankizhangu@Tamil; chamadumpa@Telugu; kesuvina gedde@Kannada; chembu@Malayalam; godere@Amharic; cocoyam@West African; colocase@French",
   "corn; sweetcorn@UK; maize@English; bhutta@Hindi; bekolo@Amharic; mahindi@Swahili; maïs@French; elote@Mexican",
-  "cucumber; kheera@Hindi; concombre@French; cetriolo@Italian; pepino@Spanish; gurke@German; salatalık@Turkish",
+  "cucumber; kheera@Hindi/Punjabi; kakdi@Marathi/Gujarati; vellarikkai@Tamil; dosakaya@Telugu; southekayi@Kannada; vellarikka@Malayalam; shosha@Bengali; concombre@French; cetriolo@Italian; pepino@Spanish; gurke@German; salatalık@Turkish; kyuri@Japanese; oi@Korean; khiyar@Arabic",
   "drumstick; moringa@English; sahjan@Hindi; murungakkai@Tamil; munakkaya@Telugu; nuggekai@Kannada; muringakka@Malayalam; shevga@Marathi",
   "eggplant; aubergine@UK/French; brinjal@Indian English; baingan@Hindi; kathirikai@Tamil; vankaya@Telugu; badanekai@Kannada; vazhuthananga@Malayalam; vangi@Marathi; ringan@Gujarati; begun@Bengali; melitzana@Greek; melanzane@Italian; berenjena@Spanish; patlıcan@Turkish; bademjan@Persian",
   "enoki; enokitake@Japanese; golden needle mushroom@English; paengi@Korean",
