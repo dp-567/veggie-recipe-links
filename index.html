@@ -6,9 +6,11 @@
     <input type="text" id="siteDomain" placeholder="Domain (e.g. bonappetit.com)" style="flex:1;min-width:170px;padding:9px 12px;border-radius:8px;border:1.5px solid #dfe5dc">
     <button type="button" id="addSiteBtn" style="padding:9px 18px;border:none;border-radius:8px;background:#c2410c;color:#fff;font-weight:600;cursor:pointer">Add Site</button>
   </div>
-</div></main><script>window.module = { exports: {} };var clrQ=document.getElementById("clrQ");if(clrQ){q.addEventListener("input",function(){clrQ.hidden=!q.value;});clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
+</div></main><script>window.module = { exports: {} };var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
+q.addEventListener("input",function(){if(clrQ)clrQ.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
-<script src="synonyms.js">var clrQ=document.getElementById("clrQ");if(clrQ){q.addEventListener("input",function(){clrQ.hidden=!q.value;});clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
+<script src="synonyms.js">var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
+q.addEventListener("input",function(){if(clrQ)clrQ.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 <script>
 var q = document.getElementById("q"),
@@ -159,7 +161,8 @@ if (addBtn) {
     if (q.value.trim()) render();
   });
 }
-var clrQ=document.getElementById("clrQ");if(clrQ){q.addEventListener("input",function(){clrQ.hidden=!q.value;});clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
+var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
+q.addEventListener("input",function(){if(clrQ)clrQ.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 </body>
 </html>
