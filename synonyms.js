@@ -3,6 +3,7 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "cilantro; coriander leaves@UK/Indian English; dhaniya@Hindi/Punjabi; kothmir@Gujarati/Hindi; kothimbir@Marathi; kothamalli@Tamil/Malayalam; kothimeera@Telugu; kothambari soppu@Kannada; dhone pata@Bengali; coriandre@French; coriandro@Italian; culantro@Spanish; koriander@German; kişniş@Turkish; kuzbara@Arabic; pakuchi@Japanese",
   "sorrel leaves; gongura@Telugu; ambadi@Marathi; roselle leaves@English; red sorrel@English; pulicha keerai@Tamil; pundi soppu@Kannada; pitwaa@Hindi; chukka kura@Telugu; chukkakura@Telugu; khatta palak@Hindi; chuka@Hindi/Marathi; chuka palong@Bengali; oseille@French; acedera@Spanish; sauerampfer@German",
   "snake gourd; padwal@Marathi/Gujarati; chichinda@Hindi; pudalangai@Tamil; potlakaya@Telugu; padavalakai@Kannada; padavalanga@Malayalam; chichinga@Bengali; club gourd@English; hebiuri@Japanese",
   "mulberry; shahtoot@Hindi/Urdu/Punjabi; tut@Marathi/Gujarati/Bengali/Arabic/Persian; musukette@Tamil; kambali pandu@Telugu; hipnerle@Kannada; mûre@French; gelso@Italian; mora@Spanish; maulbeere@German; dut@Turkish; kuwa@Japanese; oddi@Korean",
