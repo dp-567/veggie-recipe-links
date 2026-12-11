@@ -3,6 +3,12 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "raisins; kishmish@Hindi/Bengali/Punjabi; manuka@Marathi; draksh@Gujarati; ular drakshai@Tamil; endu draksha@Telugu; ona drakshi@Kannada; raisins secs@French; uvetta@Italian; pasas@Spanish; rosinen@German; kuru üzüm@Turkish"
+  "peanut; groundnut@Indian English; moongphali@Hindi/Punjabi; shengdana@Marathi; singdana@Gujarati; verkadalai@Tamil; palli@Telugu; kadalekayi@Kannada; nilakkadala@Malayalam; badam@Bengali; cacahuète@French; cacahuete@Spanish; arachide@Italian; erdnuss@German; yer fıstığı@Turkish",
+  "pistachio; pista@Hindi/Marathi/Gujarati/Bengali/Tamil/Telugu/Kannada; pistache@French; pistacchio@Italian; pistacho@Spanish; pistazie@German; antep fıstığı@Turkish",
+  "walnut; akhrot@Hindi/Marathi/Gujarati/Bengali/Punjabi; acrot@Regional; akroot@Tamil/Telugu/Kannada; noix@French; noce@Italian; nuez@Spanish; walnuss@German; ceviz@Turkish; jawz@Arabic; kurumi@Japanese",
+  "almond; badam@Hindi/Marathi/Gujarati/Bengali/Punjabi/Tamil/Telugu/Kannada/Malayalam/Turkish; amande@French; mandorla@Italian; almendra@Spanish; mandel@German; lawz@Arabic",
+  "cashew; kaju@Hindi/Marathi/Gujarati/Bengali/Punjabi; mundhiri@Tamil; jeedipappu@Telugu; godambi@Kannada; andiparippu@Malayalam; noix de cajou@French; anacardo@Spanish; anacardio@Italian; kaschunuss@German; kaju@Turkish",
   "tapioca pearls; sabudana@Hindi/Marathi/Gujarati; sago@English; javvarisi@Tamil; saggubiyyam@Telugu; sabbakki@Kannada; chavvari@Malayalam"
   "flattened rice; poha@Hindi/Marathi/Gujarati; aval@Tamil/Malayalam; atukulu@Telugu; avalakki@Kannada; chira@Bengali; beaten rice@English",
   "pearl millet; bajra@Hindi/Marathi/Gujarati/Punjabi; kambu@Tamil; sajjalu@Telugu; sajje@Kannada",
