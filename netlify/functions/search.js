@@ -66,7 +66,7 @@ exports.handler = async function (event) {
           fullMeal.strYoutube ||
           ["https:", "", "www.themealdb.com", "meal", fullMeal.idMeal].join("/");
 
-        let hostname = "themealdb.com";
+        let hostname = "www.themealdb.com";
         try {
           hostname = new URL(recipeUrl).hostname.replace(/^www\./, "");
         } catch (e) {}
