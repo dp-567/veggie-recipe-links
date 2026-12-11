@@ -71,21 +71,25 @@ function render() {
         name: item.name, desc: item.desc, top: true,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(" + activeEngDomains.join(" OR ") + ") " + d + " " + engTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
     } else if (item.domain === "youtube") {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "youtube.com", "/results?search_query=" + encodeURIComponent(d + " " + ytTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
     } else if (item.domain === "open_web") {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent(d + " " + t + " recipe -chicken -beef -pork -fish -shrimp -bacon -review " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
     } else {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + item.domain + " " + d + " " + engTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
     }
 
   custom.forEach(function(c, idx) {
@@ -93,6 +97,7 @@ function render() {
       name: c.name, desc: c.domain, top: false,
       href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + engTerm + " recipe " + n)),
       onRemove: function() { custom.splice(idx, 1); localStorage.setItem("custom_recipe_sites", JSON.stringify(custom)); render(); }
+      });
 
   gr.innerHTML = "";
   list.forEach(function(s) {
@@ -121,7 +126,9 @@ vg.addEventListener("change", function() { if (q.value.trim()) render(); });
 if (ex) ex.addEventListener("input", function() { if (q.value.trim()) render(); });
 
 function qs(x) { q.value = x; render(); }
+      });
 function quickSearch(x) { q.value = x; render(); }
+      });
 
 var addBtn = document.getElementById("addSiteBtn");
 if (addBtn) {
