@@ -7,10 +7,12 @@
     <button type="button" id="addSiteBtn" style="padding:9px 18px;border:none;border-radius:8px;background:#c2410c;color:#fff;font-weight:600;cursor:pointer">Add Site</button>
   </div>
 </div></main><script>window.module = { exports: {} };var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
-q.addEventListener("input",function(){if(clrQ)clrQ.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
+st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
+q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 <script src="synonyms.js">var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
-q.addEventListener("input",function(){if(clrQ)clrQ.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
+st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
+q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 <script>
 var q = document.getElementById("q"),
@@ -129,7 +131,7 @@ function render() {
 }
 
 document.getElementById("f").addEventListener("submit", function(e) { e.preventDefault(); render(); });
-q.addEventListener("input", function() { if (!q.value.trim()) { if (st) st.textContent = ""; gr.innerHTML = ""; return; } render(); });
+gr.innerHTML = ""; return; } render(); });
 vg.addEventListener("change", function() { if (q.value.trim()) render(); });
 if (ex) ex.addEventListener("input", function() { if (q.value.trim()) render(); });
 
@@ -162,7 +164,8 @@ if (addBtn) {
   });
 }
 var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
-q.addEventListener("input",function(){if(clrQ)clrQ.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
+st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
+q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 </body>
 </html>
