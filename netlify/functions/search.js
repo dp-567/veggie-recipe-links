@@ -1,7 +1,21 @@
+const https = require("https");
 let synonyms = {};
 try { synonyms = require("./synonyms.js"); } catch (e) {}
 
 const API = ["https:", "", "www.themealdb.com", "api", "json", "v1", "1"].join("/");
+
+function getJson(url) {
+  return new Promise((resolve, reject) => {
+    https.get(url, (res) => {
+      let data = "";
+      res.on("data", (chunk) => (data += chunk));
+      res.on("end", () => {
+        try { resolve(JSON.parse(data)); }
+        catch (e) { reject(new Error("Invalid JSON from " + url + ": " + data.slice(0, 80))); }
+      });
+    }).on("error", reject);
+  });
+}
 
 exports.handler = async function (event) {
   const params = event.queryStringParameters || {};
@@ -22,12 +36,10 @@ exports.handler = async function (event) {
     const extraTerms = Array.isArray(synonyms[key]) ? synonyms[key] : [];
     const termsToSearch = [rawQuery, ...extraTerms];
 
-    const [vegRes, veganRes] = await Promise.all([
-      fetch(API + "/filter.php?c=Vegetarian"),
-      fetch(API + "/filter.php?c=Vegan"),
+    const [vegData, veganData] = await Promise.all([
+      getJson(API + "/filter.php?c=Vegetarian"),
+      getJson(API + "/filter.php?c=Vegan"),
     ]);
-    const vegData = await vegRes.json();
-    const veganData = await veganRes.json();
 
     const veganIds = new Set((veganData.meals || []).map((m) => m.idMeal));
     const allowedIds = new Set(
@@ -39,13 +51,11 @@ exports.handler = async function (event) {
 
     for (const term of termsToSearch) {
       const encoded = encodeURIComponent(term);
-      const [byNameRes, byIngRes] = await Promise.all([
-        fetch(API + "/search.php?s=" + encoded),
-        fetch(API + "/filter.php?i=" + encoded),
+      const [byName, byIng] = await Promise.all([
+        getJson(API + "/search.php?s=" + encoded),
+        getJson(API + "/filter.php?i=" + encoded),
       ]);
 
-      const byName = await byNameRes.json();
-      const byIng = await byIngRes.json();
       const candidates = [...(byName.meals || []), ...(byIng.meals || [])];
 
       for (const meal of candidates) {
@@ -54,8 +64,7 @@ exports.handler = async function (event) {
 
         let fullMeal = meal;
         if (!meal.strCategory) {
-          const detailRes = await fetch(API + "/lookup.php?i=" + meal.idMeal);
-          const detailData = await detailRes.json();
+          const detailData = await getJson(API + "/lookup.php?i=" + meal.idMeal);
           if (detailData.meals && detailData.meals[0]) {
             fullMeal = detailData.meals[0];
           }
@@ -90,7 +99,7 @@ exports.handler = async function (event) {
     return {
       statusCode: 500,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: "Failed to fetch recipes. Please try again." }),
+      body: JSON.stringify({ error: "Function error: " + (err && err.message ? err.message : String(err)) }),
     };
   }
 };
