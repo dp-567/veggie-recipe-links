@@ -41,7 +41,7 @@ module.exports = [
   "fava bean; broad bean@UK; baqela@Amharic; ful@Arabic; fèves@French; fave@Italian; habas@Spanish",
   "green chickpeas; hara chana@Hindi; fresh chickpeas@English; eshet@Amharic",
   "horse gram; kulthi@Hindi; kollu@Tamil; ulavalu@Telugu; hurali@Kannada; muthira@Malayalam; kulith@Marathi",
-  "kidney bean; rajma@Hindi; maharagwe@Swahili; haricots rouges@French; frijoles rojos@Spanish; fagioli rossi@Italian",
+  "kidney bean; red kidney bean@English; rajma@Hindi/Marathi/Gujarati/Punjabi/Bengali; rajmah@Hindi; chitra rajma@Hindi; chikkudu ginjalu@Telugu; rajma kalu@Kannada; maharagwe@Swahili; haricots rouges@French; frijoles rojos@Spanish; fagioli rossi@Italian; kidneybohnen@German; barbunya@Turkish",
   "lentil; dal@Hindi; paruppu@Tamil; pappu@Telugu; bele@Kannada; parippu@Malayalam; misir@Amharic; mercimek@Turkish; lentilles@French; lenticchie@Italian; lentejas@Spanish; linsen@German; adas@Arabic",
   "lupini beans; lupin beans@English; lupini@Italian; termis@Arabic; altramuces@Spanish",
   "moth bean; matki@Marathi; moth@Hindi; turkish gram@English",
