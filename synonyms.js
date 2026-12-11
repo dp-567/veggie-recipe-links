@@ -62,7 +62,7 @@ module.exports = [
   "banana flower; kela phool@Hindi; vazhaipoo@Tamil; arati puvvu@Telugu; bale hoovu@Kannada",
   "bean sprouts; mung bean sprouts@English; sukju@Korean; moyashi@Japanese; taugeh@Malay",
   "beetroot; beet@US; chukandar@Hindi; keysir@Amharic; betterave@French; barbabietola@Italian; remolacha@Spanish; rote bete@German",
-  "bell pepper; capsicum@UK/Indian English; shimla mirch@Hindi; karia@Amharic; poivron@French; peperone@Italian; pimiento@Spanish; paprika@German",
+  "bell pepper; capsicum@UK/Indian English; shimla mirch@Hindi/Punjabi; dhobli mirchi@Marathi; kudaimilagai@Tamil; bengaluru mirapa@Telugu; donne menasinakayi@Kannada; karia@Amharic; poivron@French; peperone@Italian; pimiento@Spanish; paprika@German; biber@Turkish; filfil@Arabic; piman@Japanese",
   "bitter melon; bitter gourd@English; karela@Hindi; pavakkai@Tamil; kakarakaya@Telugu; hagalakai@Kannada; karle@Marathi; korola@Bengali; ampalaya@Filipino; goya@Japanese",
   "bottle gourd; lauki@Hindi; dudhi@Gujarati; suraikai@Tamil; sorakaya@Telugu; sorekai@Kannada; lau@Bengali; opo squash@Filipino",
   "broccoli; brocoli@French/Spanish; broccolo@Italian; brokkoli@German; brokoli@Turkish",
