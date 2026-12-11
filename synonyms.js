@@ -90,7 +90,7 @@ module.exports = [
   "flat beans; hyacinth beans@English; parval@Gujarati/Marathi; valor@Gujarati; surti papdi@Gujarati; sem@Hindi; avarakkai@Tamil; chikkudukaya@Telugu; avarekai@Kannada; amarakka@Malayalam; sheem@Bengali",
   "galangal; thai ginger@English; kulanjan@Hindi/Marathi/Gujarati; aratha@Tamil/Malayalam; dumpa rashtrakam@Telugu; koshtakulinjana@Kannada; laos@Indonesian; lengkuas@Malay; kha@Thai; riềng@Vietnamese; galanga@French/Italian/Spanish; galgant@German; nankyo@Japanese",
   "garlic; lasan@Hindi; poondu@Tamil; vellulli@Telugu; belluli@Kannada; velluthulli@Malayalam; roshun@Bengali; nech shinkurt@Amharic; ail@French; aglio@Italian; ajo@Spanish; knoblauch@German; sarımsak@Turkish",
-  "ginger; adrak@Hindi; inji@Tamil/Malayalam; allam@Telugu; alle@Marathi; ada@Bengali; zinjibil@Amharic; gingembre@French; zenzero@Italian; jengibre@Spanish; ingwer@German",
+  "ginger; adrak@Hindi/Punjabi; alle@Marathi; adu@Gujarati; inji@Tamil/Malayalam; allam@Telugu; shunti@Kannada; ada@Bengali; zinjibil@Amharic; gingembre@French; zenzero@Italian; jengibre@Spanish; ingwer@German; zencefil@Turkish; zanjabil@Arabic; shoga@Japanese; saenggang@Korean; khing@Thai; gừng@Vietnamese; jahe@Indonesian",
   "green beans; french beans@UK; fosolia@Amharic; haricots verts@French; fagiolini@Italian; judías verdes@Spanish; grüne bohnen@German",
   "green chili; hari mirch@Hindi; pachai milagai@Tamil; pachi mirapakaya@Telugu; hasi menasinakayi@Kannada; pacha mulaku@Malayalam; hirvi mirchi@Marathi; kancha lanka@Bengali; qaria@Amharic; piment vert@French; peperoncino@Italian; chile verde@Spanish",
   "green peas; matar@Hindi; ater@Amharic; petits pois@French; piselli@Italian; guisantes@Spanish; erbsen@German; bezelye@Turkish",
