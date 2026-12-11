@@ -3,6 +3,7 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "onion; kande@Marathi; pyaz@Hindi; vengayam@Tamil; ullipaya@Telugu; eerulli@Kannada; ulli@Malayalam; oignon@French; cipolla@Italian; cebolla@Spanish; zwiebel@German",
   // ==================== LEGUMES, BEANS & SOY ====================
   "bambara groundnut; bambara bean@English; jugo bean@South African; okpa@Igbo; ntoyo@Bemba",
   "black bean; frijoles negros@Spanish; feijão preto@Portuguese; haricots noirs@French; fagioli neri@Italian",
