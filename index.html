@@ -55,7 +55,8 @@
   document.getElementById("siteDomain").value="";
   if(q.value.trim())render();
 });
-</script><script>var q=document.getElementById("q"),vg=document.getElementById("vegan"),ex=document.getElementById("ex"),st=document.getElementById("st"),gr=document.getElementById("grid");var S=[
+</script><script>function u(h,p){return ["https:","",h].join("/")+p;}
+var q=document.getElementById("q"),vg=document.getElementById("vegan"),ex=document.getElementById("ex"),st=document.getElementById("st"),gr=document.getElementById("grid");var S=[
   ["All Clean English Recipe Sites","Searches Serious Eats, BBC Good Food, NYT, Food52 & Allrecipes",1,true,function(t,d,n,r,eng){
     var s = "(site:seriouseats.com OR site:bbcgoodfood.com OR site:https://nytimes.com OR site:food52.com OR site:allrecipes.com)";
     return u("www."+"google.com","/search?q="+encodeURIComponent(s+" "+d+" "+eng+" recipe "+n));
