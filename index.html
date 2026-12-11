@@ -136,6 +136,7 @@ function render() {
 
 document.getElementById("f").addEventListener("submit", function(e) { e.preventDefault(); render(); });
 vg.addEventListener("change", function() { if (q.value.trim()) render(); });
+var lb = document.getElementById("lb");
 if (lb) lb.addEventListener("change", function() { if (q.value.trim()) render(); });
 if (ex) ex.addEventListener("input", function() { if (q.value.trim()) render(); });
 
