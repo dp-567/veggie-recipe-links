@@ -28,81 +28,63 @@ footer{font-size:.8rem;margin-top:24px}
 </head>
 <body>
 <main>
-<h1>Veggie Recipe Links</h1>
-<p class="sub">Type an ingredient to find vegetarian recipes from across the web.</p>
-<form class="row" id="f"><input id="q" placeholder="e.g. lentils" aria-label="Ingredient" required><button id="btn">Search</button></form>
-<label class="opt"><input type="checkbox" id="vegan" style="flex:none;width:auto;margin-right:6px">Vegan only</label>
-<div class="status" id="status" role="status"></div>
-<div class="status" id="also" style="font-size:.85rem;margin-top:4px"></div>
-<select id="src" aria-label="Filter by site" hidden></select>
-<ul id="list"></ul>
-<footer>Recipe data powered by <a href="https://spoonacular.com" target="_blank" rel="noopener">Spoonacular</a>. Each link opens the original recipe on its own site.</footer>
+  <header>
+    <h1>Veggie Recipe Links</h1>
+    <p class="sub">Instant search links across clean, tested cooking sites and YouTube in any language.</p>
+  </header>
+  <div class="search-card">
+    <form class="row" id="f">
+      <input type="text" id="q" placeholder="e.g. lentils, paneer, aloo, eggplant..." required>
+      <button id="btn" type="submit">Build Links</button>
+    </form>
+    <div class="controls" style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+      <label class="opt"><input type="checkbox" id="vegan" style="margin-right:8px">Vegan only</label>
+      <input type="text" id="exclude" placeholder="Exclude (e.g. mushroom, cilantro)" style="flex:1;min-width:200px;padding:8px 12px;border-radius:10px;border:1.5px solid #dfe5dc">
+    </div>
+    <div class="chips">
+      <span>Try:</span>
+      <button type="button" class="chip" onclick="qs('potato')">Potato</button>
+      <button type="button" class="chip" onclick="qs('lentils')">Lentils</button>
+      <button type="button" class="chip" onclick="qs('chickpeas')">Chickpeas</button>
+      <button type="button" class="chip" onclick="qs('paneer')">Paneer</button>
+      <button type="button" class="chip" onclick="qs('eggplant')">Eggplant</button>
+    </div>
+  </div>
+  <div class="status" id="status" style="margin-bottom:14px"></div>
+  <ul id="list"></ul>
+  <footer>Direct search hub for tested vegetarian &amp; vegan recipes.</footer>
 </main>
+<script src="synonyms.js"></script>
 <script>
-var all=[],diet="vegetarian",q=document.getElementById("q"),btn=document.getElementById("btn"),status=document.getElementById("status"),also=document.getElementById("also"),list=document.getElementById("list"),src=document.getElementById("src");
-document.getElementById("f").addEventListener("submit",function(e){
-  e.preventDefault();
-  if(btn.disabled)return;
-  btn.disabled=true;btn.textContent="Searching…";
-  status.textContent="Searching…";also.textContent="";list.innerHTML="";src.hidden=true;
-  (async function(){
-      var raw = q.value.trim(), key = raw.toLowerCase(), veganOnly = document.getElementById("vegan").checked;
-      var diet = veganOnly ? "vegan" : "vegetarian";
-      var synMap = (typeof SYNONYMS !== "undefined" ? SYNONYMS : (typeof synonyms !== "undefined" ? synonyms : {}));
-      var extras = Array.isArray(synMap[key]) ? synMap[key] : [];
-      var terms = [raw].concat(extras).slice(0, 3);
-
-      var host = "api." + "spoonacular.com";
-      var API = ["https:", "", host, "recipes", "complexSearch"].join("/");
-      var seen = new Set(), results = [];
-
-      for (var t of terms) {
-        var url = API + "?apiKey=deadc416a3624e5997488e01372a879a&query=" + encodeURIComponent(t) + "&diet=" + diet + "&number=24&addRecipeInformation=true";
-        var res = await fetch(url);
-        var data = await res.json();
-        if (!res.ok) throw new Error(data.message || "Spoonacular API error (" + res.status + ")");
-        for (var r of (data.results || [])) {
-          if (seen.has(r.id)) continue;
-          seen.add(r.id);
-          var link = r.sourceUrl || r.spoonacularSourceUrl || "";
-          if (!link) continue;
-          var siteHost = "spoonacular.com";
-          try { siteHost = new URL(link).hostname.replace(/^www\./, ""); } catch(e) {}
-          results.push({
-            title: r.title,
-            url: link,
-            image: r.image || "",
-            source: r.sourceName || siteHost,
-            matched: t.toLowerCase() !== key ? t : ""
-          });
-        }
-      }
-      return { results: results, diet: diet, searched: extras.slice(0, 2) };
-    })()
-    .then(function(d){all=d.results;diet=d.diet;also.textContent=d.searched&&d.searched.length?"Also searched: "+d.searched.join(", "):"";buildFilter();show();})
-    .catch(function(err){status.textContent=err.message;})
-    .finally(function(){btn.disabled=false;btn.textContent="Search";});
-});
-function buildFilter(){
-  var c={};all.forEach(function(r){c[r.source]=(c[r.source]||0)+1;});
-  var names=Object.keys(c).sort(function(a,b){return c[b]-c[a];});
-  src.innerHTML="";
-  var o=document.createElement("option");o.value="";o.textContent="All sites ("+names.length+")";src.appendChild(o);
-  names.forEach(function(n){var x=document.createElement("option");x.value=n;x.textContent=n+" ("+c[n]+")";src.appendChild(x);});
-  src.hidden=!names.length;
-}
-function show(){
-  var f=src.value,items=all.filter(function(r){return !f||r.source===f;});
-  status.textContent=items.length+" "+diet+" recipes for “"+q.value.trim()+"”";
+var q=document.getElementById("q"),vegan=document.getElementById("vegan"),ex=document.getElementById("exclude"),st=document.getElementById("status"),list=document.getElementById("list");
+function u(h,p){return ["https:","",h].join("/")+p;}
+var SITES=[
+  ["All Clean Recipe Sites","Google Multi-Site Search",function(t,d,n){return u("www."+"google.com","/search?q="+encodeURIComponent("(site:seriouseats.com OR site:bbcgoodfood.com OR site:https://nytimes.com OR site:food52.com OR site:allrecipes.com) "+d+" "+t+" recipe "+n));}],
+  ["YouTube Cooking","Multilingual Video Recipes",function(t,d,n,r){return u("www."+"youtube.com","/results?search_query="+encodeURIComponent(d+" "+r+" recipe "+n));}],
+  ["Serious Eats","Tested Science & Technique",function(t,d,n,r){return u("www."+"seriouseats.com","/search?q="+encodeURIComponent(d+" "+r));}],
+  ["BBC Good Food","Rated Everyday Recipes",function(t,d,n,r){return u("www."+"bbcgoodfood.com","/search?q="+encodeURIComponent(d+" "+r));}],
+  ["Food52","Editorial & Test Kitchen",function(t,d,n,r){return u("food52.com","/recipes/search?q="+encodeURIComponent(d+" "+r));}],
+  ["Allrecipes","Community Reviewed",function(t,d,n,r){return u("www."+"allrecipes.com","/search?q="+encodeURIComponent(d+" "+r));}],
+  ["NYT Cooking","Chef Curated",function(t,d,n,r){return u("https://nytimes.com","/search?q="+encodeURIComponent(d+" "+r));}],
+  ["Open Web (Any Language)","Filtered Google Search",function(t,d,n){return u("www."+"google.com","/search?q="+encodeURIComponent(d+" "+t+" recipe -chicken -beef -pork -fish -shrimp "+n));}]
+];
+function render(){
+  var r=q.value.trim(); if(!r)return;
+  var k=r.toLowerCase(),d=vegan.checked?"vegan":"vegetarian";
+  var sm=(typeof SYNONYMS!=="undefined"?SYNONYMS:(typeof synonyms!=="undefined"?synonyms:{}));
+  var ext=Array.isArray(sm[k])?sm[k]:[];
+  var all=[r].concat(ext),t=all.length>1?"("+all.join(" OR ")+")":r;
+  var n=ex.value.split(",").map(function(s){return s.trim();}).filter(Boolean).map(function(s){return "-"+s;}).join(" ");
+  st.textContent="Search links for “"+r+"” ("+d+")"+(ext.length?" · Synonyms: "+ext.join(", "):"");
   list.innerHTML="";
-  items.forEach(function(r){
-    var li=document.createElement("li"),a=document.createElement("a"),s=document.createElement("span"),t=document.createElement("div");
-    if(r.image){var im=document.createElement("img");im.src=r.image;im.alt="";im.loading="lazy";li.appendChild(im);}
-    a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=r.title;
-    s.textContent=r.source+(r.matched?" · via "+r.matched:"");t.appendChild(a);t.appendChild(s);li.appendChild(t);list.appendChild(li);
+  SITES.forEach(function(s){
+    var li=document.createElement("li"),div=document.createElement("div"),a=document.createElement("a"),sp=document.createElement("span");
+    a.href=s[2](t,d,n,r); a.target="_blank"; a.rel="noopener noreferrer"; a.textContent=s[0]+" →";
+    sp.textContent=s[1]; div.appendChild(a); div.appendChild(sp); li.appendChild(div); list.appendChild(li);
   });
 }
-src.addEventListener("change",show);
-</script>
-</body>
-</html>
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();render();});
+vegan.addEventListener("change",function(){if(q.value.trim())render();});
+ex.addEventListener("input",function(){if(q.value.trim())render();});
+function qs(x){q.value=x;render();}
+</script></body></html>
