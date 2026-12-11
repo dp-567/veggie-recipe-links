@@ -36,7 +36,7 @@ footer{font-size:.8rem;margin-top:24px}
 <div class="status" id="also" style="font-size:.85rem;margin-top:4px"></div>
 <select id="src" aria-label="Filter by site" hidden></select>
 <ul id="list"></ul>
-<footer>Recipe data powered by <a href="https://themealdb.com" target="_blank" rel="noopener">TheMealDB</a>. Each link opens the original recipe on its own site.</footer>
+<footer>Recipe data powered by <a href="https://spoonacular.com" target="_blank" rel="noopener">Spoonacular</a>. Each link opens the original recipe on its own site.</footer>
 </main>
 <script>
 var all=[],diet="vegetarian",q=document.getElementById("q"),btn=document.getElementById("btn"),status=document.getElementById("status"),also=document.getElementById("also"),list=document.getElementById("list"),src=document.getElementById("src");
@@ -46,24 +46,38 @@ document.getElementById("f").addEventListener("submit",function(e){
   btn.disabled=true;btn.textContent="Searching…";
   status.textContent="Searching…";also.textContent="";list.innerHTML="";src.hidden=true;
   (async function(){
-      var raw = q.value.trim(), veganOnly = document.getElementById("vegan").checked;
-      var API = ["https:", "", "www." + "themealdb.com", "api", "json", "v1", "1"].join("/");
-      var [vegR, vgnR] = await Promise.all([fetch(API + "/filter.php?c=Vegetarian"), fetch(API + "/filter.php?c=Vegan")]);
-      var vegD = await vegR.json(), vgnD = await vgnR.json();
-      var vgnIds = new Set((vgnD.meals || []).map(function(m){ return m.idMeal; }));
-      var allowed = new Set(veganOnly ? vgnIds : [...vgnIds, ...(vegD.meals || []).map(function(m){ return m.idMeal; })]);
-      var enc = encodeURIComponent(raw);
-      var [byN, byI] = await Promise.all([fetch(API + "/search.php?s=" + enc).then(function(r){return r.json();}), fetch(API + "/filter.php?i=" + enc).then(function(r){return r.json();})]);
+      var raw = q.value.trim(), key = raw.toLowerCase(), veganOnly = document.getElementById("vegan").checked;
+      var diet = veganOnly ? "vegan" : "vegetarian";
+      var synMap = (typeof SYNONYMS !== "undefined" ? SYNONYMS : (typeof synonyms !== "undefined" ? synonyms : {}));
+      var extras = Array.isArray(synMap[key]) ? synMap[key] : [];
+      var terms = [raw].concat(extras).slice(0, 3);
+
+      var host = "api." + "spoonacular.com";
+      var API = ["https:", "", host, "recipes", "complexSearch"].join("/");
       var seen = new Set(), results = [];
-      for (var m of [...(byN.meals || []), ...(byI.meals || [])]) {
-        if (!allowed.has(m.idMeal) || seen.has(m.idMeal)) continue;
-        seen.add(m.idMeal);
-        var full = m.strCategory ? m : await fetch(API + "/lookup.php?i=" + m.idMeal).then(function(r){return r.json();}).then(function(x){return (x.meals && x.meals[0]) || m;});
-        var url = full.strSource || full.strYoutube || ["https:", "", "www." + "themealdb.com", "meal", full.idMeal].join("/");
-        var host = "themealdb.com"; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch(e){}
-        results.push({ title: full.strMeal, url: url, image: full.strMealThumb || "", source: host, matched: "" });
+
+      for (var t of terms) {
+        var url = API + "?apiKey=deadc416a3624e5997488e01372a879a&query=" + encodeURIComponent(t) + "&diet=" + diet + "&number=24&addRecipeInformation=true";
+        var res = await fetch(url);
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.message || "Spoonacular API error (" + res.status + ")");
+        for (var r of (data.results || [])) {
+          if (seen.has(r.id)) continue;
+          seen.add(r.id);
+          var link = r.sourceUrl || r.spoonacularSourceUrl || "";
+          if (!link) continue;
+          var siteHost = "spoonacular.com";
+          try { siteHost = new URL(link).hostname.replace(/^www\./, ""); } catch(e) {}
+          results.push({
+            title: r.title,
+            url: link,
+            image: r.image || "",
+            source: r.sourceName || siteHost,
+            matched: t.toLowerCase() !== key ? t : ""
+          });
+        }
       }
-      return { results: results, diet: veganOnly ? "vegan" : "vegetarian", searched: [] };
+      return { results: results, diet: diet, searched: extras.slice(0, 2) };
     })()
     .then(function(d){all=d.results;diet=d.diet;also.textContent=d.searched&&d.searched.length?"Also searched: "+d.searched.join(", "):"";buildFilter();show();})
     .catch(function(err){status.textContent=err.message;})
