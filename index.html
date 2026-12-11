@@ -19,26 +19,14 @@ function u(host, path) {
   return ["https:", "", host].join("/") + path;
 }
 
-var S = [
-  ["All Clean English Recipe Sites", "Searches BBC Good Food, NYT, Food52 & Allrecipes", 1, true, function(t, d, n, r, eng) {
-    var s = "(site:bbcgoodfood.com OR site:cooking.nytimes.com OR site:food52.com OR site:allrecipes.com)";
-    return u("www." + "google.com", "/search?q=" + encodeURIComponent(s + " " + d + " " + eng + " recipe " + n));
-  }],
-  ["YouTube Cooking", "Step-by-step video recipes in any language", 0, false, function(t, d, n, r, eng, yt) {
-    return u("www." + "youtube.com", "/results?search_query=" + encodeURIComponent(d + " " + yt + " recipe " + n));
-  }],
-  ["BBC Good Food Recipes", "Rated everyday recipe pages", 0, true, function(t, d, n, r, eng) {
-    return u("www." + "google.com", "/search?q=" + encodeURIComponent("site:bbcgoodfood.com " + d + " " + eng + " recipe " + n));
-  }],
-  ["NYT Cooking Recipes", "Chef-curated recipe pages", 0, true, function(t, d, n, r, eng) {
-    return u("www." + "google.com", "/search?q=" + encodeURIComponent("site:cooking.nytimes.com " + d + " " + eng + " recipe " + n));
-  }],
-  ["Allrecipes", "Community-reviewed recipe archive", 0, true, function(t, d, n, r, eng) {
-    return u("www." + "google.com", "/search?q=" + encodeURIComponent("site:allrecipes.com " + d + " " + eng + " recipe " + n));
-  }],
-  ["Open Web (Any Language)", "Clean web recipe search across all languages", 0, false, function(t, d, n, r, eng, yt) {
-    return u("www." + "google.com", "/search?q=" + encodeURIComponent(d + " " + t + " recipe -chicken -beef -pork -fish -shrimp -bacon -review " + n));
-  }]
+var DEFAULTS = [
+  { id: "all_clean", name: "All Clean English Recipe Sites", desc: "Searches your active English recipe sites together", top: true, engOnly: true, domain: null },
+  { id: "youtube", name: "YouTube Cooking", desc: "Step-by-step video recipes in any language", top: false, engOnly: false, domain: "youtube" },
+  { id: "bbc", name: "BBC Good Food Recipes", desc: "Rated everyday recipe pages", top: false, engOnly: true, domain: "bbcgoodfood.com" },
+  { id: "nyt", name: "NYT Cooking Recipes", desc: "Chef-curated recipe pages", top: false, engOnly: true, domain: "cooking.nytimes.com" },
+  { id: "food52", name: "Food52", desc: "Editorial & test-kitchen dishes", top: false, engOnly: true, domain: "food52.com" },
+  { id: "allrecipes", name: "Allrecipes", desc: "Community-reviewed recipe archive", top: false, engOnly: true, domain: "allrecipes.com" },
+  { id: "open_web", name: "Open Web (Any Language)", desc: "Clean web recipe search across all languages", top: false, engOnly: false, domain: "open_web" }
 ];
 
 function norm(w) {
@@ -58,6 +46,7 @@ function render() {
       parts.forEach(function(p) { if (p.toLowerCase() !== k && ext.indexOf(p) === -1) ext.push(p); });
     }
   });
+
   var isNonLatin = /[^\u0000-\u024F]/.test(r);
   var showEnglish = !isNonLatin || Boolean(eng);
   var engTerm = eng || r;
@@ -68,38 +57,72 @@ function render() {
   var transNote = eng && eng.toLowerCase() !== k ? " (" + eng + ")" : "";
   if (st) st.textContent = r + transNote + " · " + d + (ext.length ? " · Also: " + ext.slice(0, 5).join(", ") : "");
 
+  var hidden = JSON.parse(localStorage.getItem("hidden_recipe_sites") || "[]");
   var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
-  var allSites = S.concat(custom.map(function(c, idx) {
-    return [c.name, c.domain, 0, false, function(t, d, n, r, eng) {
-      return u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + eng + " recipe " + n));
-    }, idx];
-  }));
+
+  var activeDefaults = DEFAULTS.filter(function(item) { return hidden.indexOf(item.id) === -1; });
+  var activeEngDomains = activeDefaults.filter(function(item) { return item.engOnly && item.domain; }).map(function(item) { return "site:" + item.domain; });
+
+  var list = [];
+  activeDefaults.forEach(function(item) {
+    if (item.engOnly && !showEnglish) return;
+    if (item.id === "all_clean") {
+      if (!activeEngDomains.length) return;
+      list.push({
+        name: item.name, desc: item.desc, top: true,
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(" + activeEngDomains.join(" OR ") + ") " + d + " " + engTerm + " recipe " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
+    } else if (item.domain === "youtube") {
+      list.push({
+        name: item.name, desc: item.desc, top: false,
+        href: u("www." + "youtube.com", "/results?search_query=" + encodeURIComponent(d + " " + ytTerm + " recipe " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
+    } else if (item.domain === "open_web") {
+      list.push({
+        name: item.name, desc: item.desc, top: false,
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent(d + " " + t + " recipe -chicken -beef -pork -fish -shrimp -bacon -review " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
+    } else {
+      list.push({
+        name: item.name, desc: item.desc, top: false,
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + item.domain + " " + d + " " + engTerm + " recipe " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
+    }
+  });
+
+  custom.forEach(function(c, idx) {
+    list.push({
+      name: c.name, desc: c.domain, top: false,
+      href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + engTerm + " recipe " + n)),
+      onRemove: function() { custom.splice(idx, 1); localStorage.setItem("custom_recipe_sites", JSON.stringify(custom)); render(); }
+    });
+  });
 
   gr.innerHTML = "";
-  allSites.forEach(function(s) {
-    if (s[3] && !showEnglish) return;
+  list.forEach(function(s) {
     var a = document.createElement("a");
-    a.className = "site" + (s[2] ? " top" : "");
-    a.href = s[4](t, d, n, r, engTerm, ytTerm);
+    a.className = "site" + (s.top ? " top" : "");
+    a.href = s.href;
     a.target = "_blank";
     a.rel = "noopener noreferrer";
-    var b = document.createElement("strong"); b.textContent = s[0];
-    var smEl = document.createElement("small"); smEl.textContent = s[1];
-    var sp = document.createElement("span"); sp.textContent = "Open " + s[0] + " →";
-    a.appendChild(b); a.appendChild(smEl); a.appendChild(sp);
-    if (typeof s[5] === "number") {
-      var del = document.createElement("button"); del.textContent = "Remove"; del.type = "button";
-      del.style.cssText = "align-self:flex-start;margin-top:6px;padding:3px 9px;font-size:.75rem;border:1px solid #dfe5dc;border-radius:6px;background:#f6f7f2;color:#5a6b5c;cursor:pointer";
-      del.onclick = function(ev) {
-        ev.preventDefault(); ev.stopPropagation();
-        custom.splice(s[5], 1);
-        localStorage.setItem("custom_recipe_sites", JSON.stringify(custom));
-        render();
-      };
-      a.appendChild(del);
-    }
+    var b = document.createElement("strong"); b.textContent = s.name;
+    var smEl = document.createElement("small"); smEl.textContent = s.desc;
+    var sp = document.createElement("span"); sp.textContent = "Open " + s.name + " →";
+    var del = document.createElement("button"); del.textContent = "Remove"; del.type = "button";
+    del.style.cssText = s.top
+      ? "align-self:flex-start;margin-top:8px;padding:3px 9px;font-size:.75rem;border:1px solid rgba(255,255,255,.3);border-radius:6px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer"
+      : "align-self:flex-start;margin-top:8px;padding:3px 9px;font-size:.75rem;border:1px solid #dfe5dc;border-radius:6px;background:#f6f7f2;color:#5a6b5c;cursor:pointer";
+    del.onclick = function(ev) { ev.preventDefault(); ev.stopPropagation(); s.onRemove(); };
+    a.appendChild(b); a.appendChild(smEl); a.appendChild(sp); a.appendChild(del);
     gr.appendChild(a);
   });
+
+  var resetEl = document.getElementById("resetSitesBtn");
+  if (resetEl) resetEl.hidden = hidden.length === 0;
 }
 
 document.getElementById("f").addEventListener("submit", function(e) { e.preventDefault(); render(); });
@@ -112,6 +135,16 @@ function quickSearch(x) { q.value = x; render(); }
 
 var addBtn = document.getElementById("addSiteBtn");
 if (addBtn) {
+  var box = addBtn.parentElement.parentElement;
+  var resetBtn = document.createElement("button");
+  resetBtn.id = "resetSitesBtn";
+  resetBtn.type = "button";
+  resetBtn.textContent = "Reset default sites";
+  resetBtn.hidden = JSON.parse(localStorage.getItem("hidden_recipe_sites") || "[]").length === 0;
+  resetBtn.style.cssText = "margin-top:10px;padding:5px 11px;font-size:.8rem;border:1px solid #dfe5dc;border-radius:6px;background:#f6f7f2;color:#5a6b5c;cursor:pointer";
+  resetBtn.onclick = function() { localStorage.removeItem("hidden_recipe_sites"); if (q.value.trim()) render(); else resetBtn.hidden = true; };
+  box.appendChild(resetBtn);
+
   addBtn.addEventListener("click", function() {
     var nm = document.getElementById("siteName").value.trim();
     var dm = document.getElementById("siteDomain").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
