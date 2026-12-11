@@ -27,6 +27,7 @@ var DEFAULTS = [
   { id: "all_clean", name: "All Clean English Recipe Sites", desc: "Searches your active English recipe sites together", top: true, engOnly: true, domain: null },
   { id: "youtube", name: "ANY LANGUAGE · YouTube Cooking", desc: "Step-by-step video recipes in any language", top: false, engOnly: false, domain: "youtube" },
   { id: "open_web", name: "ANY LANGUAGE · Open Web", desc: "Clean web recipe search across all languages", top: false, engOnly: false, domain: "open_web" },,
+  { id: "blogs", name: "Indie Cooking Blogs & Substacks", desc: "Top vegetarian & Indian food blogs", top: false, engOnly: true, domain: "blogs" },
   { id: "bbc", name: "BBC Good Food Recipes", desc: "Rated everyday recipe pages", top: false, engOnly: true, domain: "bbcgoodfood.com" },
   { id: "food52", name: "Food52", desc: "Editorial & test-kitchen dishes", top: false, engOnly: true, domain: "food52.com" },
   { id: "allrecipes", name: "Allrecipes", desc: "Community-reviewed recipe archive", top: false, engOnly: true, domain: "allrecipes.com" },
@@ -85,6 +86,13 @@ function render() {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + d + " " + engTerm + " recipe " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
+    } else if (item.domain === "blogs") {
+      var blogDiet = vg.checked ? "vegan " : "";
+      list.push({
+        name: item.name, desc: item.desc, top: false,
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + blogDiet + engTerm + " recipe -chicken -beef -pork -fish " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "open_web") {
