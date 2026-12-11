@@ -3,6 +3,20 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "tapioca pearls; sabudana@Hindi/Marathi/Gujarati; sago@English; javvarisi@Tamil; saggubiyyam@Telugu; sabbakki@Kannada; chavvari@Malayalam"
+  "flattened rice; poha@Hindi/Marathi/Gujarati; aval@Tamil/Malayalam; atukulu@Telugu; avalakki@Kannada; chira@Bengali; beaten rice@English",
+  "pearl millet; bajra@Hindi/Marathi/Gujarati/Punjabi; kambu@Tamil; sajjalu@Telugu; sajje@Kannada",
+  "sorghum; jowar@Hindi/Marathi/Gujarati; cholam@Tamil; jonnalu@Telugu; jola@Kannada",
+  "finger millet; ragi@Hindi/Tamil/Telugu/Kannada/Malayalam; nachni@Marathi/Gujarati; mandua@Hindi",
+  "cardamom; elaichi@Hindi/Marathi/Gujarati/Bengali/Punjabi; elakkai@Tamil/Malayalam; yalakulu@Telugu; elakki@Kannada; cardamome@French; cardamomo@Italian/Spanish; kardamom@German; kakule@Turkish; hail@Arabic",
+  "asafoetida; hing@Hindi/Marathi/Gujarati/Bengali/Punjabi; perungayam@Tamil; inguva@Telugu; ingu@Kannada; kayam@Malayalam; ase fétide@French; assafetida@Italian",
+  "cumin; jeera@Hindi/Marathi/Gujarati/Bengali/Punjabi; jeeragam@Tamil; jeelakarra@Telugu; jeerige@Kannada; cumin@French; cumino@Italian; comino@Spanish; kreuzkümmel@German; kimyon@Turkish; kammun@Arabic",
+  "turmeric; haldi@Hindi/Marathi/Gujarati/Bengali/Punjabi; manjal@Tamil/Malayalam; pasupu@Telugu; arishina@Kannada; curcuma@French/Italian; cúrcuma@Spanish; kurkuma@German; zerdeçal@Turkish; ukon@Japanese",
+  "tamarind; imli@Hindi/Punjabi; chinch@Marathi; puli@Tamil/Malayalam; chintapandu@Telugu; hunase hannu@Kannada; tetul@Bengali; amli@Gujarati; tamarin@French; tamarindo@Italian/Spanish; demirhindi@Turkish; me@Vietnamese; sampalok@Filipino",
+  "shallots; sambar onion@Indian English; madras onion@Indian English; chota pyaz@Hindi; chinna vengayam@Tamil; chinna ulli@Malayalam; echalote@French; scalogno@Italian; chalote@Spanish; schalotte@German",
+  "bok choy; pak choi@UK/Asian English; bai cai@Chinese; chingensai@Japanese; cheonggyeongchae@Korean; pechay@Filipino",
+  "taro root; arbi@Hindi/Punjabi; alu@Marathi; seppankizhangu@Tamil; chamadumpa@Telugu; kesuvina gedde@Kannada; chembu@Malayalam; kochu@Bengali; satoimo@Japanese; toran@Korean; gabi@Filipino",
+  "bitter gourd; bitter melon@English; karela@Hindi/Punjabi/Bengali; karle@Marathi; pagarkai@Tamil; kakarakaya@Telugu; hagalakayi@Kannada; pavakka@Malayalam; goya@Japanese; yeoju@Korean; ampalaya@Filipino; mướp đắng@Vietnamese",
   "red chili; red mirchi@Indian English; lal mirchi@Hindi/Marathi/Gujarati; lal mirch@Hindi/Punjabi; kashmiri chili@Indian English; varamilagai@Tamil; endu mirapakaya@Telugu; byadagi@Kannada; vattal mulaku@Malayalam; shukno lanka@Bengali; piment rouge@French; peperoncino rosso@Italian; chile rojo@Spanish; kırmızı biber@Turkish; aka togarashi@Japanese",
   "collard greens; sukuma wiki@Swahili; couve@Portuguese; haak@Kashmiri; karam saag@Hindi; chou cavalier@French; berza@Spanish; cavolo cappuccio@Italian; blätterkohl@German",
   "kale; haak@Kashmiri; karm saag@Hindi; karam kalla@Hindi; chou frisé@French; cavolo nero@Italian; cavolo riccio@Italian; col rizada@Spanish; grünkohl@German; kara lahana@Turkish; keru@Japanese",
