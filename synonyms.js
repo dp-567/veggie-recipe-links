@@ -1,4 +1,5 @@
 module.exports = [
+  "black pepper; kali mirch@Hindi/Punjabi; kali miri@Marathi/Gujarati; milagu@Tamil; miriyalu@Telugu; menasu@Kannada; kurumulaku@Malayalam; gol morich@Bengali; poivre noir@French; pepe nero@Italian; pimienta negra@Spanish; schwarzer pfeffer@German; karabiber@Turkish; filfil aswad@Arabic; kuro kosho@Japanese",
   "lamb's quarters; bathua@Hindi/Punjabi; goosefoot@English; white goosefoot@English; chakwat@Marathi; chil@Gujarati; paruppu keerai@Tamil; pappukura@Telugu; chakkotha soppu@Kannada; bethu sag@Bengali; chénopode blanc@French; quelite cenizo@Spanish; farinello@Italian",
   "kalakand; milk cake@Indian English; ajmeri kalakand@Hindi; grainy milk fudge@English",
   "peda; mathura peda@Hindi; dharwad peda@Kannada; milk fudge medallions@English",
