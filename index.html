@@ -7,11 +7,9 @@
     <button type="button" id="addSiteBtn" style="padding:9px 18px;border:none;border-radius:8px;background:#c2410c;color:#fff;font-weight:600;cursor:pointer">Add Site</button>
   </div>
 </div></main><script>window.module = { exports: {} };var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
-st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 <script src="synonyms.js">var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
-st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 <script>
@@ -48,9 +46,7 @@ function render() {
     var parts = line.split(";").map(function(p) { return p.split("@")[0].trim(); }).filter(Boolean);
     if (parts.some(function(p) { var pl = p.toLowerCase(); return pl === k || norm(pl) === kn; })) {
       eng = parts[0];
-      parts.forEach(function(p) { if (p.toLowerCase() !== k && ext.indexOf(p) === -1) ext.push(p); });
     }
-  });
 
   var isNonLatin = /[^\u0000-\u024F]/.test(r);
   var showEnglish = !isNonLatin || Boolean(eng);
@@ -65,8 +61,6 @@ function render() {
   var hidden = JSON.parse(localStorage.getItem("hidden_recipe_sites") || "[]");
   var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
 
-  var activeDefaults = DEFAULTS.filter(function(item) { return hidden.indexOf(item.id) === -1; });
-  var activeEngDomains = activeDefaults.filter(function(item) { return item.engOnly && item.domain; }).map(function(item) { return "site:" + item.domain; });
 
   var list = [];
   activeDefaults.forEach(function(item) {
@@ -77,35 +71,28 @@ function render() {
         name: item.name, desc: item.desc, top: true,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(" + activeEngDomains.join(" OR ") + ") " + d + " " + engTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
-      });
     } else if (item.domain === "youtube") {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "youtube.com", "/results?search_query=" + encodeURIComponent(d + " " + ytTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
-      });
     } else if (item.domain === "open_web") {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent(d + " " + t + " recipe -chicken -beef -pork -fish -shrimp -bacon -review " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
-      });
     } else {
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + item.domain + " " + d + " " + engTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
-      });
     }
-  });
 
   custom.forEach(function(c, idx) {
     list.push({
       name: c.name, desc: c.domain, top: false,
       href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + engTerm + " recipe " + n)),
       onRemove: function() { custom.splice(idx, 1); localStorage.setItem("custom_recipe_sites", JSON.stringify(custom)); render(); }
-    });
-  });
 
   gr.innerHTML = "";
   list.forEach(function(s) {
@@ -124,14 +111,12 @@ function render() {
     del.onclick = function(ev) { ev.preventDefault(); ev.stopPropagation(); s.onRemove(); };
     a.appendChild(b); a.appendChild(smEl); a.appendChild(sp); a.appendChild(del);
     gr.appendChild(a);
-  });
 
   var resetEl = document.getElementById("resetSitesBtn");
   if (resetEl) resetEl.hidden = hidden.length === 0;
 }
 
 document.getElementById("f").addEventListener("submit", function(e) { e.preventDefault(); render(); });
-gr.innerHTML = ""; return; } render(); });
 vg.addEventListener("change", function() { if (q.value.trim()) render(); });
 if (ex) ex.addEventListener("input", function() { if (q.value.trim()) render(); });
 
@@ -156,15 +141,12 @@ if (addBtn) {
     if (!dm) return;
     if (!nm) nm = dm;
     var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
-    custom.push({ name: nm, domain: dm });
     localStorage.setItem("custom_recipe_sites", JSON.stringify(custom));
     document.getElementById("siteName").value = "";
     document.getElementById("siteDomain").value = "";
     if (q.value.trim()) render();
-  });
 }
 var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
-st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
 </script>
 </body>
