@@ -1,4 +1,5 @@
 module.exports = [
+  "shrikhand; shreekhand@Marathi/Gujarati; amrakhand@Marathi/Gujarati; matho@Gujarati; kesar shrikhand@Hindi; strained yogurt dessert@English; hung curd sweet@Indian English",
   "pani puri; golgappa@Hindi/Punjabi; puchka@Bengali; gupchup@Odia; pakodi@Gujarati; water balls@Indian English",
   "chaat; indian street food@English; chat@Hindi; bhelpuri@Hindi/Marathi; sev puri@Hindi/Marathi; papdi chaat@Hindi; dahi puri@Hindi/Marathi; aloo tikki@Hindi/Punjabi; samosa chaat@Hindi; ragda pattice@Marathi/Gujarati",
   "raisins; kishmish@Hindi/Bengali/Punjabi; manuka@Marathi; draksh@Gujarati; ular drakshai@Tamil; endu draksha@Telugu; ona drakshi@Kannada; raisins secs@French; uvetta@Italian; pasas@Spanish; rosinen@German; kuru üzüm@Turkish",
