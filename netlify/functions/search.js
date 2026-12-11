@@ -1,7 +1,7 @@
 let synonyms = {};
 try { synonyms = require("./synonyms.js"); } catch (e) {}
 
-const API = ["https:", "", "https://themealdb.com", "api", "json", "v1", "1"].join("/");
+const API = ["https:", "", "www.themealdb.com", "api", "json", "v1", "1"].join("/");
 
 exports.handler = async function (event) {
   const params = event.queryStringParameters || {};
@@ -64,7 +64,7 @@ exports.handler = async function (event) {
         const recipeUrl =
           fullMeal.strSource ||
           fullMeal.strYoutube ||
-          ["https:", "", "https://themealdb.com", "meal", fullMeal.idMeal].join("/");
+          ["https:", "", "www.themealdb.com", "meal", fullMeal.idMeal].join("/");
 
         let hostname = "themealdb.com";
         try {
