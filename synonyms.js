@@ -3,6 +3,7 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "mulberry; shahtoot@Hindi/Urdu/Punjabi; tut@Marathi/Gujarati/Bengali/Arabic/Persian; musukette@Tamil; kambali pandu@Telugu; hipnerle@Kannada; mûre@French; gelso@Italian; mora@Spanish; maulbeere@German; dut@Turkish; kuwa@Japanese; oddi@Korean",
   "potato; aloo@Hindi; batata@Marathi/Gujarati; urulaikizhangu@Tamil; bangaladumpa@Telugu; alugadde@Kannada; urulakkizhangu@Malayalam; pomme de terre@French; patata@Spanish/Italian; kartoffel@German",
   "tomato; tamatar@Hindi; thakkali@Tamil/Malayalam; tamata@Telugu; tomate@French/Spanish/German; pomodoro@Italian",
   "spinach; palak@Hindi; keerai@Tamil; palakura@Telugu; soppu@Kannada; épinard@French; spinaci@Italian; espinaca@Spanish",
