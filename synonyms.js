@@ -3,6 +3,18 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "bay leaf; tej patta@Hindi/Marathi/Bengali; tamalpatra@Gujarati; biriyani ilai@Tamil; baghar aku@Telugu; palakaku@Kannada; laurier@French; alloro@Italian; laurel@Spanish; lorbeerblatt@German; defne yaprağı@Turkish",
+  "chives; ciboulette@French; erba cipollina@Italian; cebollino@Spanish; schnittlauch@German; asatsuki@Japanese",
+  "sage; salvia@Hindi/Italian/Spanish; sauge@French; salbei@German; adaçayı@Turkish; maramiya@Arabic",
+  "oregano; marjoram@English; sathra@Hindi; origan@French; origano@Italian; orégano@Spanish; mercanköşk@Turkish",
+  "thyme; banajwain@Hindi; thym@French; timo@Italian; tomillo@Spanish; thymian@German; kekik@Turkish; zaatar@Arabic",
+  "rosemary; rusmari@Hindi; romarin@French; rosmarino@Italian; romero@Spanish; rosmarin@German; biberiye@Turkish; iklil al-jabal@Arabic",
+  "parsley; ajmod@Hindi; persil@French; prezzemolo@Italian; perejil@Spanish; petersilie@German; maydanoz@Turkish; baqdunis@Arabic; paseri@Japanese",
+  "scallions; green onion@English; spring onion@UK/Indian English; hara pyaz@Hindi; patichi kanda@Marathi; vengaya thaal@Tamil; ulli akulu@Telugu; eerulli soppu@Kannada; cebollino@Spanish; ciboule@French; cipollotto@Italian; frühlingszwiebel@German; negi@Japanese; pa@Korean",
+  "basil; sweet basil@English; tulsi@Hindi/Marathi/Gujarati; sabja@Hindi; tiruneetruppachai@Tamil; rudrajada@Telugu; kamakasturi@Kannada; basilic@French; basilico@Italian; albahaca@Spanish; basilikum@German; fesleğen@Turkish; rihan@Arabic",
+  "dill; shepu@Marathi; suva@Gujarati; sowa@Hindi; sabbasige soppu@Kannada; சதகுப்பை@Tamil; aneth@French; aneto@Italian; eneldo@Spanish; dereotu@Turkish; shabat@Arabic",
+  "curry leaves; kadi patta@Hindi/Marathi; kadhi patta@Marathi; kariveppilai@Tamil; karivepaku@Telugu; karibevu@Kannada; kariveppila@Malayalam; kari pata@Bengali; mitho limdo@Gujarati; feuilles de curry@French",
+  "mint; pudina@Hindi/Marathi/Gujarati/Bengali/Punjabi; pudhina@Tamil/Telugu/Kannada/Malayalam; menthe@French; menta@Italian/Spanish; minze@German; nane@Turkish; naana@Arabic; hakka@Japanese",
   "cilantro; coriander leaves@UK/Indian English; dhaniya@Hindi/Punjabi; kothmir@Gujarati/Hindi; kothimbir@Marathi; kothamalli@Tamil/Malayalam; kothimeera@Telugu; kothambari soppu@Kannada; dhone pata@Bengali; coriandre@French; coriandro@Italian; culantro@Spanish; koriander@German; kişniş@Turkish; kuzbara@Arabic; pakuchi@Japanese",
   "sorrel leaves; gongura@Telugu; ambadi@Marathi; roselle leaves@English; red sorrel@English; pulicha keerai@Tamil; pundi soppu@Kannada; pitwaa@Hindi; chukka kura@Telugu; chukkakura@Telugu; khatta palak@Hindi; chuka@Hindi/Marathi; chuka palong@Bengali; oseille@French; acedera@Spanish; sauerampfer@German",
   "snake gourd; padwal@Marathi/Gujarati; chichinda@Hindi; pudalangai@Tamil; potlakaya@Telugu; padavalakai@Kannada; padavalanga@Malayalam; chichinga@Bengali; club gourd@English; hebiuri@Japanese",
