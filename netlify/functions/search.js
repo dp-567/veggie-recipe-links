@@ -5,7 +5,7 @@ try {
   synonyms = {};
 }
 
-const API = 'https://themealdb.com';
+const API = ['https:', '', 'https://themealdb.com', 'api', 'json', 'v1', '1'].join('/');
 
 exports.handler = async function (event) {
   const params = event.queryStringParameters || {};
@@ -74,7 +74,7 @@ exports.handler = async function (event) {
         const recipeUrl =
           fullMeal.strSource ||
           fullMeal.strYoutube ||
-          `https://themealdb.com{fullMeal.idMeal}`;
+          ['https:', '', 'https://themealdb.com', 'meal', fullMeal.idMeal].join('/');
 
         let hostname = 'themealdb.com';
         try {
