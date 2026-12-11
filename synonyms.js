@@ -3,6 +3,9 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "potato; aloo@Hindi; batata@Marathi/Gujarati; urulaikizhangu@Tamil; bangaladumpa@Telugu; alugadde@Kannada; urulakkizhangu@Malayalam; pomme de terre@French; patata@Spanish/Italian; kartoffel@German",
+  "tomato; tamatar@Hindi; thakkali@Tamil/Malayalam; tamata@Telugu; tomate@French/Spanish/German; pomodoro@Italian",
+  "spinach; palak@Hindi; keerai@Tamil; palakura@Telugu; soppu@Kannada; épinard@French; spinaci@Italian; espinaca@Spanish",
   "onion; kande@Marathi; pyaz@Hindi; vengayam@Tamil; ullipaya@Telugu; eerulli@Kannada; ulli@Malayalam; oignon@French; cipolla@Italian; cebolla@Spanish; zwiebel@German",
   // ==================== LEGUMES, BEANS & SOY ====================
   "bambara groundnut; bambara bean@English; jugo bean@South African; okpa@Igbo; ntoyo@Bemba",

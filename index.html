@@ -23,27 +23,28 @@
   }]
 ];
 
+function norm(w){return w.toLowerCase().replace(/ies$/,"y").replace(/oes$/,"o").replace(/s$/,"");}
 function render(){
   var r=q.value.trim();if(!r)return;
-  var k=r.toLowerCase(),d=vg.checked?"vegan":"vegetarian";
+  var k=r.toLowerCase(),kn=norm(k),d=vg.checked?"vegan":"vegetarian";
   var rawArr=(window.module&&Array.isArray(window.module.exports))?window.module.exports:[];
   var ext=[],eng=null;
   rawArr.forEach(function(line){
     var parts=line.split(";").map(function(p){return p.split("@")[0].trim();}).filter(Boolean);
-    if(parts.some(function(p){return p.toLowerCase()===k;})){
+    if(parts.some(function(p){var pl=p.toLowerCase();return pl===k||norm(pl)===kn;})){
       eng=parts[0];
       parts.forEach(function(p){if(p.toLowerCase()!==k&&ext.indexOf(p)===-1)ext.push(p);});
     }
   });
-  var hasEnglish=Boolean(eng);
+  var hasEnglish=Boolean(eng)||/^[a-z\s-]+$/i.test(r);
   var engTerm=eng||r;
   var all=[r].concat(ext),t=all.length>1?"("+all.slice(0,5).join(" OR ")+")":r;
   var ytTerm=(engTerm.toLowerCase()!==k?r+" "+engTerm:r);
   var n=ex.value.split(",").map(function(s){return s.trim();}).filter(Boolean).map(function(s){return "-"+s;}).join(" ");
 
-  var transNote=eng&&eng.toLowerCase()!==k?" → Translated: "+eng:"";
-  var modeNote=hasEnglish?"":" · Multilingual mode (English-only sites hidden)";
-  st.textContent="Search links for “"+r+"” ("+d+")"+transNote+modeNote+(ext.length?" · Also: "+ext.slice(0,5).join(", "):"");
+  var transNote=eng&&eng.toLowerCase()!==k?" \u2192 Translated: "+eng:"";
+  var modeNote=hasEnglish?"":" \u00b7 Multilingual mode (English-only sites hidden)";
+  st.textContent="Search links for \u201c"+r+"\u201d ("+d+")"+transNote+modeNote+(ext.length?" \u00b7 Also: "+ext.slice(0,5).join(", "):"");
 
   gr.innerHTML="";
   S.forEach(function(s){
@@ -54,7 +55,7 @@ function render(){
     a.target="_blank";a.rel="noopener noreferrer";
     var b=document.createElement("strong");b.textContent=s[0];
     var smEl=document.createElement("small");smEl.textContent=s[1];
-    var sp=document.createElement("span");sp.textContent="Open "+s[0]+" →";
+    var sp=document.createElement("span");sp.textContent="Open "+s[0]+" \u2192";
     a.appendChild(b);a.appendChild(smEl);a.appendChild(sp);gr.appendChild(a);
   });
 }
