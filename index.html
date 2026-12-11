@@ -21,6 +21,7 @@ function u(host, path) {
 }
 
 var DEFAULTS = [
+  { id: "eng_sites", name: "English Recipe Sites", desc: "Serious Eats, Bon Appétit, Love & Lemons & King Arthur", top: true, engOnly: true, domain: "eng_sites" },
   { id: "youtube", name: "ANY LANGUAGE · YouTube Cooking", desc: "Step-by-step video recipes in any language", top: false, engOnly: false, domain: "youtube" },
   { id: "open_web", name: "ANY LANGUAGE · Open Web", desc: "Clean web recipe search across all languages", top: false, engOnly: false, domain: "open_web" },
   { id: "blogs", name: "Indie Cooking Blogs & Substacks", desc: "Top vegetarian & Indian food blogs", top: false, engOnly: true, domain: "blogs" },
@@ -67,6 +68,12 @@ function render() {
       list.push({
         name: item.name, desc: item.desc, top: true,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(" + activeEngDomains.join(" OR ") + ") " + d + " " + engTerm + " recipe " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
+    } else if (item.domain === "eng_sites") {
+      list.push({
+        name: item.name, desc: item.desc, top: true,
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:seriouseats.com OR site:bonappetit.com OR site:loveandlemons.com OR site:kingarthurbaking.com OR site:rainbowplantlife.com) " + d + " " + engTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "youtube") {
