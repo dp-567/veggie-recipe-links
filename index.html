@@ -152,10 +152,12 @@ if (addBtn) {
     if (!dm) return;
     if (!nm) nm = dm;
     var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
+    custom.push({ name: nm, domain: dm });
     localStorage.setItem("custom_recipe_sites", JSON.stringify(custom));
     document.getElementById("siteName").value = "";
     document.getElementById("siteDomain").value = "";
     if (q.value.trim()) render();
+  });
 }
 var clrQ=document.getElementById("clrQ");if(clrQ){clrQ.addEventListener("click",function(){q.value="";clrQ.hidden=true;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";q.focus();});}
 q.addEventListener("input",function(){var c=document.getElementById("clrQ");if(c)c.hidden=!q.value;st.textContent="";(typeof out!=="undefined"?out:gr).innerHTML="";});
