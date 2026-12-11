@@ -11,6 +11,30 @@
   var dm=document.getElementById("siteDomain").value.trim().replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/$/,"");
   if(!dm)return;
   if(!nm)nm=dm;
+  var S=[
+    ["All Clean English Recipe Sites","Searches Serious Eats, BBC Good Food, NYT, Food52 & Allrecipes",1,true,function(t,d,n,r,eng){
+      var s = "(site:seriouseats.com OR site:bbcgoodfood.com OR site:" + "cooking." + "nytimes.com OR site:food52.com OR site:allrecipes.com)";
+      return u("www."+"google.com","/search?q="+encodeURIComponent(s+" "+d+" "+eng+" recipe "+n));
+    }],
+    ["YouTube Cooking","Step-by-step video recipes in any language",0,false,function(t,d,n,r,eng,yt){
+      return u("www."+"youtube.com","/results?search_query="+encodeURIComponent(d+" "+yt+" recipe "+n));
+    }],
+    ["Serious Eats Recipes","Tested recipe pages & cooking science",0,true,function(t,d,n,r,eng){
+      return u("www."+"google.com","/search?q="+encodeURIComponent("site:seriouseats.com "+d+" "+eng+" recipe -review -best -equipment "+n));
+    }],
+    ["BBC Good Food Recipes","Rated everyday recipe pages",0,true,function(t,d,n,r,eng){
+      return u("www."+"google.com","/search?q="+encodeURIComponent("site:bbcgoodfood.com "+d+" "+eng+" recipe "+n));
+    }],
+    ["NYT Cooking Recipes","Chef-curated recipe pages",0,true,function(t,d,n,r,eng){
+      return u("www."+"google.com","/search?q="+encodeURIComponent("site:" + "cooking." + "nytimes.com "+d+" "+eng+" recipe "+n));
+    }],
+    ["Allrecipes","Community-reviewed recipe archive",0,true,function(t,d,n,r,eng){
+      return u("www."+"google.com","/search?q="+encodeURIComponent("site:allrecipes.com "+d+" "+eng+" recipe "+n));
+    }],
+    ["Open Web (Any Language)","Clean web recipe search across all languages",0,false,function(t,d,n,r,eng,yt){
+      return u("www."+"google.com","/search?q="+encodeURIComponent(d+" "+t+" recipe -chicken -beef -pork -fish -shrimp -bacon -review "+n));
+    }]
+  ];
   var custom=JSON.parse(localStorage.getItem("custom_recipe_sites")||"[]");
   custom.push({name:nm,domain:dm});
   localStorage.setItem("custom_recipe_sites",JSON.stringify(custom));
