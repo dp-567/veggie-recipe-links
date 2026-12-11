@@ -11,6 +11,7 @@
   var dm=document.getElementById("siteDomain").value.trim().replace(/^https?:\/\//,"").replace(/^www\./,"").replace(/\/$/,"");
   if(!dm)return;
   if(!nm)nm=dm;
+  function u(h,p){return ["https:","",h].join("/")+p;}
   var S=[
     ["All Clean English Recipe Sites","Searches Serious Eats, BBC Good Food, NYT, Food52 & Allrecipes",1,true,function(t,d,n,r,eng){
       var s = "(site:seriouseats.com OR site:bbcgoodfood.com OR site:" + "cooking." + "nytimes.com OR site:food52.com OR site:allrecipes.com)";
