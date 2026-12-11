@@ -3,6 +3,7 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "yogurt; curd@Indian English; dahi@Hindi/Marathi/Gujarati/Punjabi; thayir@Tamil; perugu@Telugu; mosaru@Kannada; thairu@Malayalam; doi@Bengali; hung curd@Indian English; greek yogurt@English; yaourt@French; yogur@Spanish; joghurt@German; yoğurt@Turkish; laban@Arabic; labneh@Arabic; mast@Persian",
   "bay leaf; tej patta@Hindi/Marathi/Bengali; tamalpatra@Gujarati; biriyani ilai@Tamil; baghar aku@Telugu; palakaku@Kannada; laurier@French; alloro@Italian; laurel@Spanish; lorbeerblatt@German; defne yaprağı@Turkish",
   "chives; ciboulette@French; erba cipollina@Italian; cebollino@Spanish; schnittlauch@German; asatsuki@Japanese",
   "sage; salvia@Hindi/Italian/Spanish; sauge@French; salbei@German; adaçayı@Turkish; maramiya@Arabic",
