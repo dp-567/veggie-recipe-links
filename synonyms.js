@@ -3,6 +3,7 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "red chili; red mirchi@Indian English; lal mirchi@Hindi/Marathi/Gujarati; lal mirch@Hindi/Punjabi; kashmiri chili@Indian English; varamilagai@Tamil; endu mirapakaya@Telugu; byadagi@Kannada; vattal mulaku@Malayalam; shukno lanka@Bengali; piment rouge@French; peperoncino rosso@Italian; chile rojo@Spanish; kırmızı biber@Turkish; aka togarashi@Japanese",
   "collard greens; sukuma wiki@Swahili; couve@Portuguese; haak@Kashmiri; karam saag@Hindi; chou cavalier@French; berza@Spanish; cavolo cappuccio@Italian; blätterkohl@German",
   "kale; haak@Kashmiri; karm saag@Hindi; karam kalla@Hindi; chou frisé@French; cavolo nero@Italian; cavolo riccio@Italian; col rizada@Spanish; grünkohl@German; kara lahana@Turkish; keru@Japanese",
   "mustard greens; sarson ka saag@Hindi/Punjabi; sarson@Hindi; mohri chi bhaji@Marathi; kadugu keerai@Tamil; avalu kura@Telugu; shorshe shak@Bengali; feuilles de moutarde@French; gai choy@Chinese; takana@Japanese",
