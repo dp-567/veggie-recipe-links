@@ -45,14 +45,26 @@ document.getElementById("f").addEventListener("submit",function(e){
   if(btn.disabled)return;
   btn.disabled=true;btn.textContent="Searching…";
   status.textContent="Searching…";also.textContent="";list.innerHTML="";src.hidden=true;
-  fetch("/.netlify/functions/search?q="+encodeURIComponent(q.value.trim())+(document.getElementById("vegan").checked?"&vegan=1":""))
-    .then(function(r){
-      return r.json().then(function(d){
-        if(r.status===429)throw new Error("Too many searches right now — please wait a few seconds and try again.");
-        if(!r.ok)throw new Error(d.error||"Error");
-        return d;
-      });
-    })
+  (async function(){
+      var raw = q.value.trim(), veganOnly = document.getElementById("vegan").checked;
+      var API = ["https:", "", "www." + "themealdb.com", "api", "json", "v1", "1"].join("/");
+      var [vegR, vgnR] = await Promise.all([fetch(API + "/filter.php?c=Vegetarian"), fetch(API + "/filter.php?c=Vegan")]);
+      var vegD = await vegR.json(), vgnD = await vgnR.json();
+      var vgnIds = new Set((vgnD.meals || []).map(function(m){ return m.idMeal; }));
+      var allowed = new Set(veganOnly ? vgnIds : [...vgnIds, ...(vegD.meals || []).map(function(m){ return m.idMeal; })]);
+      var enc = encodeURIComponent(raw);
+      var [byN, byI] = await Promise.all([fetch(API + "/search.php?s=" + enc).then(function(r){return r.json();}), fetch(API + "/filter.php?i=" + enc).then(function(r){return r.json();})]);
+      var seen = new Set(), results = [];
+      for (var m of [...(byN.meals || []), ...(byI.meals || [])]) {
+        if (!allowed.has(m.idMeal) || seen.has(m.idMeal)) continue;
+        seen.add(m.idMeal);
+        var full = m.strCategory ? m : await fetch(API + "/lookup.php?i=" + m.idMeal).then(function(r){return r.json();}).then(function(x){return (x.meals && x.meals[0]) || m;});
+        var url = full.strSource || full.strYoutube || ["https:", "", "www." + "themealdb.com", "meal", full.idMeal].join("/");
+        var host = "themealdb.com"; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch(e){}
+        results.push({ title: full.strMeal, url: url, image: full.strMealThumb || "", source: host, matched: "" });
+      }
+      return { results: results, diet: veganOnly ? "vegan" : "vegetarian", searched: [] };
+    })()
     .then(function(d){all=d.results;diet=d.diet;also.textContent=d.searched&&d.searched.length?"Also searched: "+d.searched.join(", "):"";buildFilter();show();})
     .catch(function(err){status.textContent=err.message;})
     .finally(function(){btn.disabled=false;btn.textContent="Search";});
