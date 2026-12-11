@@ -121,6 +121,7 @@ function render() {
     del.onclick = function(ev) { ev.preventDefault(); ev.stopPropagation(); s.onRemove(); };
     a.appendChild(b); a.appendChild(smEl); a.appendChild(sp); a.appendChild(del);
     gr.appendChild(a);
+  });
 
   var resetEl = document.getElementById("resetSitesBtn");
   if (resetEl) resetEl.hidden = hidden.length === 0;
