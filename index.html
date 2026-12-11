@@ -46,7 +46,9 @@ function render() {
     var parts = line.split(";").map(function(p) { return p.split("@")[0].trim(); }).filter(Boolean);
     if (parts.some(function(p) { var pl = p.toLowerCase(); return pl === k || norm(pl) === kn; })) {
       eng = parts[0];
+      parts.forEach(function(p) { if (p.toLowerCase() !== k && ext.indexOf(p) === -1) ext.push(p); });
     }
+  });
 
   var isNonLatin = /[^\u0000-\u024F]/.test(r);
   var showEnglish = !isNonLatin || Boolean(eng);
@@ -60,7 +62,8 @@ function render() {
 
   var hidden = JSON.parse(localStorage.getItem("hidden_recipe_sites") || "[]");
   var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
-
+  var activeDefaults = DEFAULTS.filter(function(item) { return hidden.indexOf(item.id) === -1; });
+  var activeEngDomains = activeDefaults.filter(function(item) { return item.engOnly && item.domain; }).map(function(item) { return "site:" + item.domain; });
 
   var list = [];
   activeDefaults.forEach(function(item) {
