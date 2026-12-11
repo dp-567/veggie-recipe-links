@@ -67,7 +67,7 @@ module.exports = [
   "eggplant; aubergine@UK/French; brinjal@Indian English; baingan@Hindi; kathirikai@Tamil; vankaya@Telugu; badanekai@Kannada; vazhuthananga@Malayalam; vangi@Marathi; ringan@Gujarati; begun@Bengali; melitzana@Greek; melanzane@Italian; berenjena@Spanish; patlıcan@Turkish; bademjan@Persian",
   "enoki; enokitake@Japanese; golden needle mushroom@English; paengi@Korean",
   "fennel; finocchio@Italian; fenouil@French; hinojo@Spanish; saunf@Hindi; ensilal@Amharic",
-  "flat beans; sem@Hindi; avarakkai@Tamil; chikkudukaya@Telugu; avarekai@Kannada; papdi@Gujarati",
+  "flat beans; hyacinth beans@English; parval@Gujarati/Marathi; valor@Gujarati; surti papdi@Gujarati; sem@Hindi; avarakkai@Tamil; chikkudukaya@Telugu; avarekai@Kannada; amarakka@Malayalam; sheem@Bengali",
   "galangal; thai ginger@English; laos@Indonesian; kha@Thai",
   "garlic; lasan@Hindi; poondu@Tamil; vellulli@Telugu; belluli@Kannada; velluthulli@Malayalam; roshun@Bengali; nech shinkurt@Amharic; ail@French; aglio@Italian; ajo@Spanish; knoblauch@German; sarımsak@Turkish",
   "ginger; adrak@Hindi; inji@Tamil/Malayalam; allam@Telugu; alle@Marathi; ada@Bengali; zinjibil@Amharic; gingembre@French; zenzero@Italian; jengibre@Spanish; ingwer@German",
