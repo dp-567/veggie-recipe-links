@@ -56,7 +56,7 @@ function render() {
   var n = ex ? ex.value.split(",").map(function(s) { return s.trim(); }).filter(Boolean).map(function(s) { return "-" + s; }).join(" ") : "";
 
   var transNote = eng && eng.toLowerCase() !== k ? " (" + eng + ")" : "";
-  if (st) st.textContent = (r ? r + transNote : "All Lunch Box / Tiffin Ideas") + " · " + (vg.checked ? "vegan" : "vegetarian") + (lb && lb.checked ? " · lunch box / tiffin" : "") + (ext.length ? " · Also: " + ext.slice(0, 5).join(", ") : "");
+  if (st) st.textContent = (r ? r + transNote : "All Lunch Ideas") + " · " + (vg.checked ? "vegan" : "vegetarian") + (lb && lb.checked ? " · lunch" : "") + (ext.length ? " · Also: " + ext.slice(0, 5).join(", ") : "");
 
   var hidden = JSON.parse(localStorage.getItem("hidden_recipe_sites") || "[]");
   var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
@@ -92,7 +92,7 @@ function render() {
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "blogs") {
-      var blogDiet = (vg.checked ? "vegan " : "") + (lb && lb.checked ? "(lunch box OR tiffin) " : "");
+      var blogDiet = (vg.checked ? "vegan " : "") + (lb && lb.checked ? "lunch " : "");
       list.push({
         name: item.name, desc: item.desc, top: false,
         href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + blogDiet + qPart + "recipes -chicken -beef -pork -fish " + n)),
