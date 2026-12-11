@@ -1,4 +1,5 @@
 module.exports = [
+  "lamb's quarters; bathua@Hindi/Punjabi; goosefoot@English; white goosefoot@English; chakwat@Marathi; chil@Gujarati; paruppu keerai@Tamil; pappukura@Telugu; chakkotha soppu@Kannada; bethu sag@Bengali; chénopode blanc@French; quelite cenizo@Spanish; farinello@Italian",
   "kalakand; milk cake@Indian English; ajmeri kalakand@Hindi; grainy milk fudge@English",
   "peda; mathura peda@Hindi; dharwad peda@Kannada; milk fudge medallions@English",
   "ghevar; ghewar@Rajasthani/Hindi; honeycomb sweet disc@English",
