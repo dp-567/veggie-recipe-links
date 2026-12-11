@@ -48,12 +48,15 @@ function render() {
   var isNonLatin = /[^\u0000-\u024F]/.test(r);
   var showEnglish = !isNonLatin || Boolean(eng);
   var engTerm = eng || r;
+  var qPart = engTerm ? engTerm + " " : "";
+  var ytPart = ytTerm ? ytTerm + " " : "";
+  var webPart = t ? t + " " : "";
   var all = [r].concat(ext), t = all.length > 1 ? "(" + all.slice(0, 5).join(" OR ") + ")" : r;
   var ytTerm = (engTerm.toLowerCase() !== k ? r + " " + engTerm : r);
   var n = ex ? ex.value.split(",").map(function(s) { return s.trim(); }).filter(Boolean).map(function(s) { return "-" + s; }).join(" ") : "";
 
   var transNote = eng && eng.toLowerCase() !== k ? " (" + eng + ")" : "";
-  if (st) st.textContent = r + transNote + " · " + d + (ext.length ? " · Also: " + ext.slice(0, 5).join(", ") : "");
+  if (st) st.textContent = (r ? r + transNote : "All Lunch Box / Tiffin Ideas") + " · " + (vg.checked ? "vegan" : "vegetarian") + (lb && lb.checked ? " · lunch box / tiffin" : "") + (ext.length ? " · Also: " + ext.slice(0, 5).join(", ") : "");
 
   var hidden = JSON.parse(localStorage.getItem("hidden_recipe_sites") || "[]");
   var custom = JSON.parse(localStorage.getItem("custom_recipe_sites") || "[]");
@@ -67,13 +70,13 @@ function render() {
       if (!activeEngDomains.length) return;
       list.push({
         name: item.name, desc: item.desc, top: true,
-        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(" + activeEngDomains.join(" OR ") + ") " + d + " " + engTerm + " recipe " + n)),
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(" + activeEngDomains.join(" OR ") + ") " + d + " " + qPart + "recipes " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "eng_sites") {
       list.push({
         name: item.name, desc: item.desc, top: true,
-        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:seriouseats.com OR site:bonappetit.com OR site:loveandlemons.com OR site:kingarthurbaking.com OR site:rainbowplantlife.com) " + d + " " + engTerm + " recipe " + n)),
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:seriouseats.com OR site:bonappetit.com OR site:loveandlemons.com OR site:kingarthurbaking.com OR site:rainbowplantlife.com) " + d + " " + qPart + "recipes " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "youtube") {
@@ -85,14 +88,14 @@ function render() {
     } else if (item.domain === "blogs") {
       list.push({
         name: item.name, desc: item.desc, top: false,
-        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + d + " " + engTerm + " recipe " + n)),
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + d + " " + qPart + "recipes " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "blogs") {
-      var blogDiet = (vg.checked ? "vegan " : "") + (lb && lb.checked ? "lunch box " : "");
+      var blogDiet = (vg.checked ? "vegan " : "") + (lb && lb.checked ? "(lunch box OR tiffin) " : "");
       list.push({
         name: item.name, desc: item.desc, top: false,
-        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + blogDiet + engTerm + " recipe -chicken -beef -pork -fish " + n)),
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + blogDiet + qPart + "recipes -chicken -beef -pork -fish " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     } else if (item.domain === "open_web") {
@@ -104,7 +107,7 @@ function render() {
     } else {
       list.push({
         name: item.name, desc: item.desc, top: false,
-        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + item.domain + " " + d + " " + engTerm + " recipe " + n)),
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + item.domain + " " + d + " " + qPart + "recipes " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
     }
@@ -113,7 +116,7 @@ function render() {
   custom.forEach(function(c, idx) {
     list.push({
       name: c.name, desc: c.domain, top: false,
-      href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + engTerm + " recipe " + n)),
+      href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + qPart + "recipes " + n)),
       onRemove: function() { custom.splice(idx, 1); localStorage.setItem("custom_recipe_sites", JSON.stringify(custom)); render(); }
       });
   });
@@ -147,8 +150,17 @@ var lb = document.getElementById("lb");
 if (lb) lb.addEventListener("change", function() {
   var lbc = document.getElementById("lbChips");
   if (lbc) lbc.style.display = lb.checked ? "flex" : "none";
-  if (lb.checked && !q.value.trim()) { render(); }
-  else if (q.value.trim()) { render(); }
+  if (lb.checked) {
+    q.value = "";
+    var c = document.getElementById("clrQ");
+    if (c) c.hidden = true;
+    render();
+  } else if (q.value.trim()) {
+    render();
+  } else {
+    st.textContent = "";
+    gr.innerHTML = "";
+  }
 });
 if (ex) ex.addEventListener("input", function() { if (q.value.trim()) render(); });
 
