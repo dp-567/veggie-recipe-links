@@ -81,6 +81,12 @@ function render() {
         href: u("www." + "youtube.com", "/results?search_query=" + encodeURIComponent(d + " " + ytTerm + " recipe " + n)),
         onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
       });
+    } else if (item.domain === "blogs") {
+      list.push({
+        name: item.name, desc: item.desc, top: false,
+        href: u("www." + "google.com", "/search?q=" + encodeURIComponent("(site:smittenkitchen.com OR site:101cookbooks.com OR site:cookieandkate.com OR site:minimalistbaker.com OR site:vegrecipesofindia.com OR site:hebbarskitchen.com OR site:substack.com) " + d + " " + engTerm + " recipe " + n)),
+        onRemove: function() { hidden.push(item.id); localStorage.setItem("hidden_recipe_sites", JSON.stringify(hidden)); render(); }
+      });
     } else if (item.domain === "open_web") {
       list.push({
         name: item.name, desc: item.desc, top: false,
