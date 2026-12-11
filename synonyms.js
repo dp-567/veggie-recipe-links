@@ -3,6 +3,7 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "collard greens; sukuma wiki@Swahili; couve@Portuguese; haak@Kashmiri; karam saag@Hindi; chou cavalier@French; berza@Spanish; cavolo cappuccio@Italian; blätterkohl@German",
   "kale; haak@Kashmiri; karm saag@Hindi; karam kalla@Hindi; chou frisé@French; cavolo nero@Italian; cavolo riccio@Italian; col rizada@Spanish; grünkohl@German; kara lahana@Turkish; keru@Japanese",
   "mustard greens; sarson ka saag@Hindi/Punjabi; sarson@Hindi; mohri chi bhaji@Marathi; kadugu keerai@Tamil; avalu kura@Telugu; shorshe shak@Bengali; feuilles de moutarde@French; gai choy@Chinese; takana@Japanese",
   "mustard seeds; rai@Hindi/Marathi/Gujarati/Punjabi; mohri@Marathi; sarson@Hindi/Punjabi; kadugu@Tamil/Malayalam; avalu@Telugu; sasive@Kannada; shorshe@Bengali; moutarde@French; senape@Italian; mostaza@Spanish; senf@German; hardal@Turkish; khardal@Arabic; karashi@Japanese",
