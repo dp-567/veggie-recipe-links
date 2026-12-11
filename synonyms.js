@@ -3,6 +3,8 @@
 // Note: Backend queries up to MAX_SYNONYMS, prioritizing English -> Indian -> Other languages.
 
 module.exports = [
+  "mustard greens; sarson ka saag@Hindi/Punjabi; sarson@Hindi; mohri chi bhaji@Marathi; kadugu keerai@Tamil; avalu kura@Telugu; shorshe shak@Bengali; feuilles de moutarde@French; gai choy@Chinese; takana@Japanese",
+  "mustard seeds; rai@Hindi/Marathi/Gujarati/Punjabi; mohri@Marathi; sarson@Hindi/Punjabi; kadugu@Tamil/Malayalam; avalu@Telugu; sasive@Kannada; shorshe@Bengali; moutarde@French; senape@Italian; mostaza@Spanish; senf@German; hardal@Turkish; khardal@Arabic; karashi@Japanese",
   "yogurt; curd@Indian English; dahi@Hindi/Marathi/Gujarati/Punjabi; thayir@Tamil; perugu@Telugu; mosaru@Kannada; thairu@Malayalam; doi@Bengali; hung curd@Indian English; greek yogurt@English; yaourt@French; yogur@Spanish; joghurt@German; yoğurt@Turkish; laban@Arabic; labneh@Arabic; mast@Persian",
   "bay leaf; tej patta@Hindi/Marathi/Bengali; tamalpatra@Gujarati; biriyani ilai@Tamil; baghar aku@Telugu; palakaku@Kannada; laurier@French; alloro@Italian; laurel@Spanish; lorbeerblatt@German; defne yaprağı@Turkish",
   "chives; ciboulette@French; erba cipollina@Italian; cebollino@Spanish; schnittlauch@German; asatsuki@Japanese",
