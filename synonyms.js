@@ -32,7 +32,7 @@ module.exports = [
   "bambara groundnut; bambara bean@English; jugo bean@South African; okpa@Igbo; ntoyo@Bemba",
   "black bean; frijoles negros@Spanish; feijão preto@Portuguese; haricots noirs@French; fagioli neri@Italian",
   "black gram; urad dal@Hindi; ulundu@Tamil; minapa pappu@Telugu; uddina bele@Kannada; uzhunnu@Malayalam",
-  "black-eyed pea; cowpea@US; lobia@Hindi; chawli@Hindi; ewa@Yoruba; kunde@Swahili; niébé@French",
+  "black-eyed pea; cowpea@US; chavli@Marathi; chawli@Hindi/Gujarati; lobia@Hindi/Punjabi; karamani@Tamil; alasandalu@Telugu; alsande@Kannada; vanpayar@Malayalam; borboti@Bengali; ewa@Yoruba; kunde@Swahili; niébé@French; fagiolo dall'occhio@Italian; caupí@Spanish",
   "borlotti beans; cranberry beans@English; fagioli borlotti@Italian; cargamanto@Spanish",
   "brown lentil; sabut masoor@Hindi; difin misir@Amharic; lentejas pardinas@Spanish",
   "butter beans; lima beans@US; gigandes@Greek; gigantes@Greek; double beans@Indian English",
