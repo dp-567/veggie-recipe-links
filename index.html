@@ -30,7 +30,31 @@
   document.getElementById("siteDomain").value="";
   if(q.value.trim())render();
 });
-</script><script>var q=document.getElementById("q"),vg=document.getElementById("vegan"),ex=document.getElementById("ex"),st=document.getElementById("st"),gr=document.getElementById("grid");function norm(w){return w.toLowerCase().replace(/ies$/,"y").replace(/oes$/,"o").replace(/s$/,"");}
+</script><script>var q=document.getElementById("q"),vg=document.getElementById("vegan"),ex=document.getElementById("ex"),st=document.getElementById("st"),gr=document.getElementById("grid");var S=[
+  ["All Clean English Recipe Sites","Searches Serious Eats, BBC Good Food, NYT, Food52 & Allrecipes",1,true,function(t,d,n,r,eng){
+    var s = "(site:seriouseats.com OR site:bbcgoodfood.com OR site:https://nytimes.com OR site:food52.com OR site:allrecipes.com)";
+    return u("www."+"google.com","/search?q="+encodeURIComponent(s+" "+d+" "+eng+" recipe "+n));
+  }],
+  ["YouTube Cooking","Step-by-step video recipes in any language",0,false,function(t,d,n,r,eng,yt){
+    return u("www."+"youtube.com","/results?search_query="+encodeURIComponent(d+" "+yt+" recipe "+n));
+  }],
+  ["Serious Eats Recipes","Tested recipe pages & cooking science",0,true,function(t,d,n,r,eng){
+    return u("www."+"google.com","/search?q="+encodeURIComponent("site:seriouseats.com "+d+" "+eng+" recipe -review -best -equipment "+n));
+  }],
+  ["BBC Good Food Recipes","Rated everyday recipe pages",0,true,function(t,d,n,r,eng){
+    return u("www."+"google.com","/search?q="+encodeURIComponent("site:bbcgoodfood.com "+d+" "+eng+" recipe "+n));
+  }],
+  ["NYT Cooking Recipes","Chef-curated recipe pages",0,true,function(t,d,n,r,eng){
+    return u("www."+"google.com","/search?q="+encodeURIComponent("site:https://nytimes.com "+d+" "+eng+" recipe "+n));
+  }],
+  ["Allrecipes","Community-reviewed recipe archive",0,true,function(t,d,n,r,eng){
+    return u("www."+"google.com","/search?q="+encodeURIComponent("site:allrecipes.com "+d+" "+eng+" recipe "+n));
+  }],
+  ["Open Web (Any Language)","Clean web recipe search across all languages",0,false,function(t,d,n,r,eng,yt){
+    return u("www."+"google.com","/search?q="+encodeURIComponent(d+" "+t+" recipe -chicken -beef -pork -fish -shrimp -bacon -review "+n));
+  }]
+];
+function norm(w){return w.toLowerCase().replace(/ies$/,"y").replace(/oes$/,"o").replace(/s$/,"");}
 function render(){
   var r=q.value.trim();if(!r)return;
   var k=r.toLowerCase(),kn=norm(k),d=vg.checked?"vegan":"vegetarian";
