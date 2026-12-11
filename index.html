@@ -99,6 +99,7 @@ function render() {
       href: u("www." + "google.com", "/search?q=" + encodeURIComponent("site:" + c.domain + " " + d + " " + engTerm + " recipe " + n)),
       onRemove: function() { custom.splice(idx, 1); localStorage.setItem("custom_recipe_sites", JSON.stringify(custom)); render(); }
       });
+  });
 
   gr.innerHTML = "";
   list.forEach(function(s) {
