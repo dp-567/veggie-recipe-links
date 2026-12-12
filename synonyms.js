@@ -86,7 +86,6 @@ module.exports = [
   "brown lentil; sabut masoor@Hindi; difin misir@Amharic; lentejas pardinas@Spanish",
   "butter beans; lima beans@US; gigandes@Greek; gigantes@Greek; double beans@Indian English",
   "chickpea; garbanzo@Spanish/US; chana@Hindi; chole@Hindi; kondakadalai@Tamil; senagalu@Telugu; kadale kalu@Kannada; kadala@Malayalam; harbhara@Marathi; chhola@Bengali; shimbra@Amharic; nohut@Turkish; pois chiches@French; ceci@Italian; kichererbsen@German",
-  "edamame; green soybeans@English; mukimame@Japanese",
   "fava bean; broad bean@UK; baqela@Amharic; ful@Arabic; fèves@French; fave@Italian; habas@Spanish",
   "green chickpeas; hara chana@Hindi; fresh chickpeas@English; eshet@Amharic",
   "horse gram; kulthi@Hindi; kollu@Tamil; ulavalu@Telugu; hurali@Kannada; muthira@Malayalam; kulith@Marathi",

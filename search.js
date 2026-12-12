@@ -1,7 +1,3 @@
-// Netlify function: fetches vegetarian/vegan recipe links from Edamam (hides your API keys)
-// Tuned for Edamam Free Tier (10 req/min) + 7-day CDN edge caching for high scale.
-const ID = process.env.EDAMAM_APP_ID, KEY = process.env.EDAMAM_APP_KEY;
-const USER = process.env.EDAMAM_ACCOUNT_USER;
 const MAX_PAGES = parseInt(process.env.MAX_PAGES || "1", 10);       // 1 page = ~20 primary recipes
 const SYN_PAGES = parseInt(process.env.SYN_PAGES || "1", 10);       // 1 page per synonym
 const MAX_SYNONYMS = parseInt(process.env.MAX_SYNONYMS || "3", 10); // 3 synonyms = 4 total calls/search
@@ -33,7 +29,6 @@ function lookup(q) {
 }
 
 async function searchTerm(term, pages, diet, headers, matched) {
-  let url = "https://edamam.com" + encodeURIComponent(term) +
     "&health=" + diet + "&app_id=" + ID + "&app_key=" + KEY +
     ["label", "source", "url", "image"].map(f => "&field=" + f).join("");
   const items = [];
@@ -62,7 +57,6 @@ exports.handler = async (event) => {
   if (!ID || !KEY) return { statusCode: 500, body: JSON.stringify({ error: "API keys not set" }) };
 
   const headers = { Accept: "application/json" };
-  if (USER) headers["Edamam-Account-User"] = USER;
   const seen = new Set(), results = [], searched = [];
 
   const addUnique = (items) => {
