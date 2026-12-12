@@ -1,4 +1,5 @@
 module.exports = [
+  "kandi podi; kandhi podi@Telugu; paruppu podi@Tamil; lentil gunpowder@English; roasted toor dal spice powder@English; Andhra dal podi@Telugu",
   "Malabar spinach; poi saag@Hindi/Bengali; mayalu@Marathi; bachali kura@Telugu; basale soppu@Kannada; kodipasalai@Tamil; Ceylon spinach@English; vine spinach@English",
   "Indian cucumber; dosakaya@Telugu; vellarikkai@Tamil/Malayalam; southekayi@Kannada; kakdi@Hindi/Marathi; yellow cucumber@English; Madras cucumber@Indian English",
   "raw mango; kaccha aam@Hindi/Bengali; kairi@Marathi/Gujarati; mamidikaya@Telugu; mangai@Tamil; mavinakayi@Kannada; pacha manga@Malayalam; green mango@English",
