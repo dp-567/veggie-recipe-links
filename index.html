@@ -16,6 +16,7 @@ var q = document.getElementById("q"),
     st = document.getElementById("status") || document.getElementById("st"),
     gr = document.getElementById("grid");
 
+function safeJSON(k){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}}
 function u(host, path) {
   return ["https:", "", host].join("/") + path;
 }
