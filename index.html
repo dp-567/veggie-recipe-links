@@ -16,7 +16,7 @@ var q = document.getElementById("q"),
     st = document.getElementById("status") || document.getElementById("st"),
     gr = document.getElementById("grid");
 
-function safeJSON(k){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem(k)||\"[]\");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}}
+function safeJSON(k){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}}
 function u(host, path) {
   return ["https:", "", host].join("/") + path;
 }
@@ -66,8 +66,8 @@ function render() {
   var heading = subj ? (prefix + " recipes with " + subj) : (prefix + " recipe ideas");
   if (st) st.textContent = heading + (ext.length ? " · Also known as: " + ext.slice(0, 4).join(", ") : "");
 
-  var hidden = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("hidden_recipe_sites")||\"[]\");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})();
-  var custom = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("custom_recipe_sites")||\"[]\");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})();
+  var hidden = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("hidden_recipe_sites")||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})();
+  var custom = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("custom_recipe_sites")||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})();
   var activeDefaults = DEFAULTS.filter(function(item) { return hidden.indexOf(item.id) === -1; });
   var activeEngDomains = activeDefaults.filter(function(item) { return item.engOnly && item.domain; }).map(function(item) { return "site:" + item.domain; });
 
@@ -181,7 +181,7 @@ if (addBtn) {
   resetBtn.id = "resetSitesBtn";
   resetBtn.type = "button";
   resetBtn.textContent = "Reset default sites";
-  resetBtn.hidden = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("hidden_recipe_sites")||\"[]\");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})().length === 0;
+  resetBtn.hidden = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("hidden_recipe_sites")||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})().length === 0;
   resetBtn.style.cssText = "margin-top:10px;padding:5px 11px;font-size:.8rem;border:1px solid #dfe5dc;border-radius:6px;background:#f6f7f2;color:#5a6b5c;cursor:pointer";
   resetBtn.onclick = function() { localStorage.removeItem("hidden_recipe_sites"); if (q.value.trim()) render(); else resetBtn.hidden = true; };
   box.appendChild(resetBtn);
@@ -191,7 +191,7 @@ if (addBtn) {
     var dm = document.getElementById("siteDomain").value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "");
     if (!dm) return;
     if (!nm) nm = dm;
-    var custom = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("custom_recipe_sites")||\"[]\");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})();
+    var custom = (function(){try{var v=(function(){try{var v=JSON.parse(localStorage.getItem("custom_recipe_sites")||"[]");return Array.isArray(v)?v:[];}catch(e){return[];}})();return Array.isArray(v)?v:[];}catch(e){return[];}})();
     custom.push({ name: nm, domain: dm });
     localStorage.setItem("custom_recipe_sites", JSON.stringify(custom));
     document.getElementById("siteName").value = "";
