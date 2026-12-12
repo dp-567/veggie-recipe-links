@@ -161,34 +161,16 @@ document.getElementById("f").addEventListener("submit", function(e) { e.preventD
 vg.addEventListener("change", function() { if (q.value.trim()) render(); });
 var lb = document.getElementById("lb"), q10 = document.getElementById("quick10");
 if (q10) q10.addEventListener("change", function() {
-  var q10c = document.getElementById("q10Chips");
-  if (q10c) q10c.style.display = q10.checked ? "flex" : "none";
-  if (q10.checked) {
-    q.value = "";
-    var c = document.getElementById("clrQ");
-    if (c) c.hidden = true;
-    render();
-  } else if (q.value.trim() || (lb && lb.checked)) {
-    render();
-  } else {
-    st.textContent = "";
-    gr.innerHTML = "";
-  }
+  var c2 = document.getElementById("q10Chips");
+  if (c2) c2.style.display = q10.checked ? "flex" : "none";
+  if (q.value.trim() || q10.checked || (lb && lb.checked)) { render(); }
+  else { st.textContent = ""; gr.innerHTML = ""; }
 });
 if (lb) lb.addEventListener("change", function() {
   var lbc = document.getElementById("lbChips");
   if (lbc) lbc.style.display = lb.checked ? "flex" : "none";
-  if (lb.checked) {
-    q.value = "";
-    var c = document.getElementById("clrQ");
-    if (c) c.hidden = true;
-    render();
-  } else if (q.value.trim()) {
-    render();
-  } else {
-    st.textContent = "";
-    gr.innerHTML = "";
-  }
+  if (q.value.trim() || lb.checked || (q10 && q10.checked)) { render(); }
+  else { st.textContent = ""; gr.innerHTML = ""; }
 });
 if (ex) ex.addEventListener("input", function() { if (q.value.trim()) render(); });
 
