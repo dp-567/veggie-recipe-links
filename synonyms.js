@@ -1,4 +1,5 @@
 module.exports = [
+  "dragon fruit; dragonfruit@English; pitaya@Spanish/English; pitahaya@Spanish; kamalam@Hindi/Gujarati; strawberry pear@English; thanh long@Vietnamese; huo long guo@Chinese",
   "papaya; papita@Hindi/Punjabi; papai@Marathi; papayu@Gujarati; pepe@Bengali; pappali@Tamil; boppaya@Telugu; parangi hannu@Kannada; kappalanga@Malayalam; pawpaw@English; lechosa@Spanish; mamão@Portuguese",
   "kandi podi; kandhi podi@Telugu; paruppu podi@Tamil; lentil gunpowder@English; roasted toor dal spice powder@English; Andhra dal podi@Telugu",
   "Malabar spinach; poi saag@Hindi/Bengali; mayalu@Marathi; bachali kura@Telugu; basale soppu@Kannada; kodipasalai@Tamil; Ceylon spinach@English; vine spinach@English",
